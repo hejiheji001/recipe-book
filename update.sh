@@ -59,6 +59,18 @@ PRINT=$(ls "$LATEST"/*-七天打印.pdf 2>/dev/null | head -1)
 OVER=$(ls "$LATEST"/*-一周总览.pdf 2>/dev/null | head -1)
 SHOP=$(ls "$LATEST"/shopping.csv 2>/dev/null | head -1)
 
+# ── 发布前闸门：产物不全时拒绝发布，站点保持原样 ──
+# 2026-12-05 事故：build_all 校验失败 → 输出目录为空 → 本脚本照样 rm -rf week
+# → 整站 404。根因不是网络，是「先删后拷、缺文件静默跳过」。
+if [ -z "$HTML" ] || [ -z "$SHOP" ]; then
+  echo "❌ 本周产物不全，拒绝发布（站点保持原样）"
+  echo "   目录：$LATEST"
+  ls -la "$LATEST" 2>/dev/null | head -8
+  echo "   需要：*-一周晚餐菜谱.html + shopping.csv（PDF 可选）"
+  echo "   先修：python3 build_all.py --week $CODE"
+  exit 1
+fi
+
 rm -rf "$HERE/week"
 mkdir -p "$HERE/week"
 [ -n "$HTML" ]  && cp "$HTML"  "$HERE/week/index.html"

@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="rb-build" content="20261205172539">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="菜谱">
+<title>一周晚餐 · 2026/12/7 – 12/13</title>
+<style>
+:root{--ink:#111;--dim:#6b6b6b;--line:#e0e0dc;--soft:#f5f5f2;--accent:#b5342a;}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%;}
+body{margin:0;background:#fff;color:var(--ink);
+  font:18px/1.5 "PingFang SC","Hiragino Sans GB","Heiti SC",sans-serif;}
+a{color:var(--ink);}
+
+/* 站点导航（上层）*/
+.sitenav{display:flex;padding:0 4px;background:#fff;border-bottom:1px solid #f0f0ec;}
+.sitenav a{flex:1;text-align:center;font-size:13px;padding:11px 2px;
+ color:#666;text-decoration:none;font-weight:500;white-space:nowrap;
+ -webkit-tap-highlight-color:transparent;}
+.sitenav a.on{color:#111;font-weight:700;box-shadow:inset 0 -2px 0 #111;}
+.sitenav a.hot{color:#b5342a;font-weight:600;}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;
+ padding:5px 12px;border-bottom:1px solid #f0f0ec;background:#fff;}
+.tb-l{display:flex;align-items:center;gap:5px;min-width:0;font-size:12px;}
+.tb-lbl{font-size:11px;color:#a8a8a3;font-weight:600;flex:0 0 auto;}
+#tbFam{font-weight:700;color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw;}
+#tbDot{width:6px;height:6px;border-radius:50%;background:#c4c4be;flex:0 0 auto;}
+#tbDot.on{background:#2f7a45;}
+#tbDot.doing{background:#d99b3d;}
+#tbSw{font-size:11px;font-weight:600;color:#333;border:1px solid #dcdcd6;
+ border-radius:7px;padding:3px 9px;background:#fff;flex:0 0 auto;
+ cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 2px rgba(0,0,0,.05);}
+#tbSw:active{background:#f2f2ee;}
+.rf{font-size:12px;line-height:1;color:#8a7f70;background:#f4f2ee;
+ border:1px solid #e2e2de;border-radius:8px;padding:7px 10px;cursor:pointer;
+ -webkit-user-select:none;user-select:none;white-space:nowrap;font-weight:500;}
+.rf.busy{opacity:.55;}
+.rf:active{background:#eae7e1;}
+.stickytop{position:-webkit-sticky;position:sticky;top:0;z-index:9;
+ background:#fff;border-bottom:1px solid var(--line);}
+.stamp{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:10.5px;color:#c0c0bc;padding:0 12px 5px;}
+/* 2026-11-19：用户要「显示当周完整菜谱」的周期。原来周期只写在 <title> 里，
+   手机 PWA 打开看不到，正文只有「更新 mm-dd hh:mm」。*/
+.stamp .wk{font-size:12px;color:#5a5348;font-weight:600;letter-spacing:.2px;}
+.bottombar{position:-webkit-sticky;position:sticky;bottom:0;z-index:30;display:flex;gap:6px;
+ padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+ background:#fff;border-top:1px solid #e6e6e2;box-shadow:0 -3px 12px rgba(0,0,0,.07);}
+.bottombar a{flex:1;text-align:center;text-decoration:none;font-size:13px;font-weight:600;
+ padding:10px 0;border-radius:9px;background:#fff;color:#444;border:1px solid #e0e0dc;}
+
+nav{position:static;z-index:auto;
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;
+  padding:8px 9px;background:#fff;border-bottom:1px solid var(--line);}
+nav::-webkit-scrollbar{display:none;}
+nav a{flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  text-align:center;text-decoration:none;color:var(--dim);font-size:15px;
+  line-height:1;padding:8px 15px;border:1px solid var(--line);border-radius:20px;}
+.sitenav a{display:flex;align-items:center;justify-content:center;}
+nav a.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600;}
+nav a.shop{border-color:var(--ink);font-weight:600;}
+
+body{min-height:100vh;display:flex;flex-direction:column;}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px 92px;flex:1 0 auto;width:100%;}
+
+.day{padding-top:14px;scroll-margin-top:122px;}
+.dh{border-bottom:2.5px solid var(--ink);padding-bottom:7px;margin-bottom:11px;}
+.dh h2{margin:0;font-size:22px;letter-spacing:.4px;}
+.dh .sub{margin-top:4px;font-size:14.5px;color:var(--dim);line-height:1.42;}
+.dh .sub b{color:var(--accent);font-weight:700;}
+
+h3{font-size:14.5px;margin:12px 0 6px;color:var(--dim);font-weight:600;letter-spacing:1px;}
+
+/* ===== 打印 ===== */
+.dh{position:relative;}
+.pdflink{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid #d8d8d2;
+ border-radius:7px;color:#b5342a;font-weight:700;text-decoration:none;
+ font-size:10.5px;line-height:1.5;vertical-align:middle;transition:opacity .2s;}
+.pdflink.loading{opacity:.65;pointer-events:none;}
+.pdflink .sp{display:none;width:10px;height:10px;margin-right:4px;vertical-align:-1px;
+ border:2px solid #e0b8b2;border-top-color:#b5342a;border-radius:50%;animation:spin .7s linear infinite;}
+.pdflink.loading .sp{display:inline-block;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+@media print{
+  @page { size:A4; margin:6mm 6mm 5mm 6mm; }
+  html,body{ background:#fff !important; color:#000; }
+  .stickytop,.bottombar,.daynav,.pdflink,.day.off,.pempty{ display:none !important; }
+  .wrap{ padding:0 !important; margin:0 !important; }
+  /* 屏幕上的多列/大边距全部清零，按 A4 重排 */
+  body{ font-size:11pt; line-height:1.32; }
+  .day{ page-break-before:always; margin:0 !important; padding:0 !important;
+         border:none !important; box-shadow:none !important; background:#fff !important; }
+  .day:first-of-type{ page-break-before:avoid; }
+  .dh{ border-bottom:1.6px solid #000; padding-bottom:5px; margin-bottom:7px; }
+  .dh h2{ font-size:1.55em !important; margin:0; }
+  .dh .sub{ font-size:.86em !important; }
+  h3{ font-size:.92em !important; margin:7px 0 3px !important; letter-spacing:1px; }
+  .tl{ background:#f4f4f1 !important; border-radius:5px; padding:1px 7px !important;
+        -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .tl .it{ padding:3px 0 !important; }
+  .tl .t{ flex:0 0 46px !important; font-size:.88em !important; }
+  .tl .c{ font-size:.95em !important; line-height:1.3 !important; }
+  .tl .tag{ font-size:.72em !important; padding:0 4px !important; }
+  .tl .free{ font-size:.8em !important; margin-top:1px !important; }
+  .prep{ margin-top:4px !important; }
+  .psec{ font-size:.78em !important; margin:5px 0 2px !important; }
+  .pr{ padding:4px 7px !important; margin-bottom:3px !important; border-radius:5px;
+       -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .pr .pn{ font-size:.92em !important; }
+  .pr .pn em{ font-size:.72em !important; }
+  .pr ul{ margin:2px 0 0 !important; padding-left:13px !important; }
+  .pr li{ font-size:.8em !important; line-height:1.28 !important; }
+  .dish{ border:1px solid #ccc !important; border-radius:5px; margin-bottom:4px !important;
+         overflow:visible !important; page-break-inside:avoid; }
+  .dish>summary{ padding:4px 8px !important; background:#f2f2ee !important;
+                 -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .dish>summary::after{ display:none !important; }
+  .dish .dchip{ font-size:.7em !important; padding:0 4px !important; }
+  .dish .role{ font-size:.7em !important; }
+  .dish .nm{ font-size:1em !important; }
+  .dish .meta{ font-size:.72em !important; }
+  .dish .body{ padding:3px 8px 5px !important; }
+  .dish .row{ margin:1px 0 !important; }
+  .dish .k{ flex:0 0 34px !important; font-size:.78em !important; }
+  .dish .v{ font-size:.82em !important; }
+  .dish ol{ margin:0 !important; padding-left:15px !important; }
+  .dish li{ font-size:.82em !important; line-height:1.28 !important; }
+  .dn{margin:10px 0 4px;padding:10px 14px;background:var(--soft);border-radius:10px;font-size:.9em;line-height:1.7;}
+.dn .nk{font-weight:700;}
+.nwarn{color:#b5342a;font-size:.9em;margin-top:4px;}
+.dish .nk{font-weight:700;}
+.dish .nbad{font-style:normal;color:#b5342a;font-size:.86em;}
+.dish .nsub{color:#9a9a95;font-size:.86em;}
+.dish .tip{ font-size:.78em !important; padding:3px 6px !important; }
+}}
+
+
+.tl .free{display:block;font-style:normal;font-size:13.5px;color:#b57c1f;
+ margin-top:3px;line-height:1.35;}
+.prep{margin-top:9px;}
+.psec{font-size:12.5px;font-weight:700;color:#8a8a85;letter-spacing:.6px;
+ margin:10px 0 5px;}
+.pr{background:#f4f9f5;border:1px solid #dfeee3;border-radius:10px;
+ padding:9px 12px;margin-bottom:6px;}
+.pr .pn{font-size:14.5px;font-weight:700;color:#1f5c33;}
+.pr .pn em{float:right;font-style:normal;font-size:11.5px;
+ color:#2f7a45;background:#e3f2e7;padding:1px 7px;border-radius:5px;}
+.pr ul{margin:5px 0 0;padding-left:17px;}
+.pr li{font-size:13px;color:#5e7a66;line-height:1.45;margin:1px 0;}
+
+.tl{background:var(--soft);border-radius:12px;padding:2px 14px;}
+.tl .it{display:flex;gap:11px;padding:7px 0;border-bottom:1px dashed var(--line);}
+.tl .it:last-child{border-bottom:0;}
+.tl .t{flex:0 0 78px;font-size:14.5px;font-weight:700;color:var(--accent);
+  font-variant-numeric:tabular-nums;padding-top:1px;line-height:1.35;}
+.tl .c{flex:1;font-size:17px;line-height:1.4;}
+.tl .tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:5px;
+  background:#e6e6e1;color:#3a3a3a;margin-right:6px;vertical-align:2px;font-weight:600;}
+
+.dish{border:1px solid var(--line);border-radius:14px;margin-bottom:9px;overflow:hidden;}
+.dish>summary{list-style:none;padding:10px 15px;background:var(--soft);cursor:pointer;
+  position:relative;padding-right:38px;}
+.dish>summary::-webkit-details-marker{display:none;}
+.dish>summary::after{content:"›";position:absolute;right:17px;top:50%;
+  transform:translateY(-50%) rotate(90deg);font-size:22px;color:#999;transition:.2s;}
+.dish[open]>summary::after{transform:translateY(-50%) rotate(-90deg);}
+.dchip{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#333;
+  padding:2px 7px;border-radius:5px;margin-right:7px;vertical-align:2px;}
+.role{font-size:12.5px;color:#fff;background:var(--ink);padding:3px 8px;border-radius:5px;
+  margin-right:9px;vertical-align:2px;font-weight:600;white-space:nowrap;}
+.role.cam{background:var(--accent);}
+.nm{font-size:19px;font-weight:700;}
+.meta{margin-top:4px;font-size:13px;color:var(--dim);}
+.meta i{display:inline-block;margin-right:12px;font-style:normal;}
+.meta i:first-child{color:var(--accent);font-weight:600;}
+
+.body{padding:0 15px 11px;}
+.row{margin-top:9px;}
+.row .k{font-size:12px;color:var(--dim);letter-spacing:1px;margin-bottom:2px;}
+.row .v{font-size:17.5px;line-height:1.48;}
+.row .v.dim{font-size:15.5px;color:#3d3d3d;line-height:1.42;}
+ol{margin:2px 0 0;padding-left:21px;}
+ol li{margin-bottom:5px;line-height:1.5;}
+.tip{background:#fff4f2;border-left:4px solid var(--accent);padding:7px 12px;
+  border-radius:0 8px 8px 0;font-size:16px;line-height:1.45;}
+
+.daynav{display:flex;gap:10px;margin:14px 0 0;}
+.daynav a{flex:1;text-align:center;text-decoration:none;font-size:15px;
+  border:1px solid var(--line);border-radius:12px;padding:11px 0;background:var(--soft);}
+
+
+.shop{padding-top:14px;scroll-margin-top:122px;}
+.scat{margin-top:16px;}
+.scn{font-size:14px;color:#fff;background:var(--ink);display:inline-block;
+  padding:3px 11px;border-radius:6px;font-weight:600;letter-spacing:1px;}
+.scn span{background:rgba(255,255,255,.25);border-radius:4px;padding:0 6px;
+  margin-left:8px;font-size:12px;font-weight:400;}
+.si{display:flex;align-items:baseline;gap:10px;padding:10px 2px;
+  border-bottom:1px solid var(--line);}
+.sn{flex:1;font-size:17px;font-weight:600;}
+.sb{flex:0 0 auto;font-size:15px;color:#333;white-space:nowrap;}
+.sb b{font-size:17px;color:var(--accent);}
+.sp{font-size:12.5px;color:#888;margin-left:3px;}
+.sd{flex:0 0 76px;text-align:right;font-size:12.5px;color:#999;}
+.note{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:15.5px;
+  line-height:1.7;color:#2c2c2c;margin-top:14px;}
+.note b{color:var(--accent);}
+.foot{text-align:center;color:#b0b0b0;font-size:12.5px;padding:22px 0 0;}
+</style></head>
+<body>
+<a id="top"></a>
+<div class="stickytop">
+<div class="sitenav">
+  <a href="../catalog.html">总菜谱</a>
+  <a href="./" class="on">推荐菜谱</a>
+  <a href="shopping.html" class="hot">推荐采购</a>
+  <a href="../catalog.html#open=mylist">我的菜谱</a>
+  <a href="../catalog.html#open=stock">库存</a>
+  <a href="../catalog.html#open=about">关于</a>
+</div>
+  <div class="topbar">
+    <span class="tb-l"><i id="tbDot"></i><span class="tb-lbl">当前小区</span><b id="tbFam"></b><u id="tbSw" role="button">切换</u></span>
+    <b class="rf" id="tbRf" role="button" title="从云端拉取最新数据并重绘">↻ 刷新</b>
+  </div>
+<nav><a href="#d1">12-7</a><a href="#d2">12-8</a><a href="#d3">12-9</a><a href="#d4">12-10</a><a href="#d5">12-11</a><a href="#d6">12-12</a><a href="#d7">12-13</a></nav>
+<div class="stamp"><span class="wk">2026/12/7 – 12/13</span><span>更新 12-05 17:25<a class="pdflink" id="pdfDl" href="print.pdf" download="本周菜谱-12.07-12.13.pdf"><i class="sp"></i>下载 PDF</a></span></div>
+</div>
+<div class="wrap">
+
+  <section class="day" id="d1" data-date="2026-12-07">
+    <div class="dh">
+      <h2>周一　12/7</h2>
+      <div class="sub">随机配餐 · 东南亚<br>人盯锅 <b>44min</b>　总耗时 <b>90min</b>　3 道主菜 + 1 汤 + 1 青菜</div>
+    </div>
+    <h3>下 锅 与 备 菜</h3>
+    <div class="prep"><div class="psec">开火前先备好</div><div class="pr"><div class="pn">冬瓜薏米排骨汤<em>开火前</em></div><ul><li>备料：冬瓜 600g、排骨 500g、薏米 60g 洗净处理好</li><li>食材洗净沥干备用</li></ul></div></div>
+    <div class="tl"><div class="it"><div class="t">0:00</div><div class="c"><span class="tag">A</span>开火 冬瓜薏米排骨汤（约90min）<br></div></div><div class="it"><div class="t">0:02</div><div class="c"><span class="tag">B</span>开火 泰式九层塔炒肉（约20min）<br></div></div><div class="it"><div class="t">0:04</div><div class="c"><span class="tag">锅</span>开火 滑蛋虾仁（约18min）<br></div></div><div class="it"><div class="t">0:06</div><div class="c"><span class="tag">A</span>开火 葱爆羊肉（约15min）<br></div></div><div class="it"><div class="t">0:08</div><div class="c"><span class="tag">B</span>开火 蒜蓉菜胆（约8min）<br></div></div><div class="it"><div class="t">0:22</div><div class="c"><span class="tag">A</span>上齐<br></div></div></div>
+    <div class="prep"><div class="psec">开火后趁空档备</div><div class="pr"><div class="pn">滑蛋虾仁<em>等火候时</em></div><ul><li>备料：鸡蛋 360g、鲜虾 250g 洗净处理好</li><li>鸡蛋打散，加少许盐和一勺清水搅匀，撇掉浮沫</li></ul></div><div class="pr"><div class="pn">葱爆羊肉<em>等火候时</em></div><ul><li>备料：羊腿肉 500g、大葱 300g 洗净处理好</li><li>羊腿肉加生抽、料酒抓匀，腌15分钟</li></ul></div><div class="pr"><div class="pn">蒜蓉菜胆<em>等火候时</em></div><ul><li>菜胆洗净，粗茎纵向对半切</li></ul></div></div>
+    <h3>菜 谱</h3>
+    
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周一 12/7</span><span class="role cam">主菜①</span>
+        <span class="nm">泰式九层塔炒肉</span>
+        <div class="meta"><i>镜头菜</i><i>3岁可吃</i><i>炒</i><i>灶眼B</i><i>20min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">鸡腿肉 600g　洋葱 150g　彩椒 150g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">九层塔、鱼露、蚝油、糖、蒜、小米辣、油</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">403 kcal</span> · 蛋白 31.2g · 脂肪 25.4g · 碳水 13.6g · 纤维 0.8g · 钠 943mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>鸡腿肉 600g 带皮切 1.5cm 小块，蒜 25g 拍碎切末，小米辣 10g 切 3mm 圈，洋葱 150g 切 1.5cm 块，彩椒 150g 切 2cm 块，九层塔 40g 只留叶子（约 8 分钟）</li><li>锅大火烧 1 分钟到锅底冒轻烟，倒油 30g，下蒜末和小米辣炒 30 秒到蒜边微黄、辣味冲上来</li><li>下鸡腿肉摊平不翻动，中大火 3 分钟到贴锅那面金黄、能整块推动，再翻炒 2 分钟到表面全部上色</li><li>下洋葱、彩椒大火炒 2 分钟到洋葱边缘透明、彩椒表皮起小泡</li><li>沿锅边淋鱼露 25g、加蚝油 20g 和糖 8g，大火翻 1 分钟到酱汁收紧裹住肉块、锅底没有流动汤汁</li><li>关火下九层塔里的一半拌两下装盘，剩下的一半铺在面上（叶子遇热会发黑，分两次才都香）</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip"></div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周一 12/7</span><span class="role">主菜②</span>
+        <span class="nm">葱爆羊肉</span>
+        <div class="meta"><i>炒</i><i>灶眼A</i><i>15min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">羊腿肉 500g　大葱 300g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">生抽、料酒、米醋、糖、盐、孜然粉、食用油</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">426 kcal</span> · 蛋白 30.4g · 脂肪 28.8g · 碳水 7.9g · 纤维 2.1g · 钠 737mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：羊腿肉 500g、大葱 300g 洗净处理好</li><li>羊腿肉加生抽、料酒抓匀，腌15分钟</li><li>热锅下油，葱姜蒜爆香，转中大火</li><li>羊腿肉下锅滑炒到变色，表面变色、切面刚不见血水就停，再久就柴（约4分钟）</li><li>调糖适量、醋适量、生抽适量，翻匀让味道吃进食材</li><li>出锅前淋少许香油，装盘</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">羊肉出水变老；注意：葱段炒软无香</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周一 12/7</span><span class="role">主菜③</span>
+        <span class="nm">滑蛋虾仁</span>
+        <div class="meta"><i>炒</i><i>灶眼A</i><i>18min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">鸡蛋 360g　鲜虾 250g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">盐、白胡椒、葱、生粉、花生油</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">242 kcal</span> · 蛋白 28.1g · 脂肪 11.2g · 碳水 7.4g · 纤维 0.2g · 钠 498mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：鸡蛋 360g、鲜虾 250g 洗净处理好</li><li>鸡蛋打散，加少许盐和一勺清水搅匀，撇掉浮沫</li><li>热锅下油，葱姜爆香，转中小火</li><li>鸡蛋下锅轻推成块，凝固成块、中心还略润（约5分钟）</li><li>调糖适量、盐适量，翻匀让味道吃进食材</li><li>出锅前淋少许香油，装盘</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">虾仁炒老；注意：蛋液火候过高结块；注意：出锅过迟变老</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周一 12/7</span><span class="role">汤</span>
+        <span class="nm">冬瓜薏米排骨汤</span>
+        <div class="meta"><i>炖</i><i>灶眼A</i><i>90min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">冬瓜 600g　排骨 500g　薏米 60g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">姜、盐、水</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">479 kcal</span> · 蛋白 30.2g · 脂肪 31.4g · 碳水 20.0g · 纤维 0.5g · 钠 276mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：冬瓜 600g、排骨 500g、薏米 60g 洗净处理好</li><li>食材洗净沥干备用</li><li>锅中加足量开水，放葱姜蒜，大火滚开</li><li>冬瓜下锅，转中小火煮49分钟</li><li>判断熟度：边缘半透明、能压出汁</li><li>调盐适量、生抽适量，撒葱花出锅</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">—</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周一 12/7</span><span class="role">青菜</span>
+        <span class="nm">蒜蓉菜胆</span>
+        <div class="meta"><i>3岁可吃</i><i>炒</i><i>灶眼B</i><i>8min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">菜胆 600g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">蒜、盐、油</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">61 kcal</span> · 蛋白 5.9g · 脂肪 1.4g · 碳水 9.4g · 纤维 0.1g · 钠 196mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>菜胆洗净，粗茎纵向对半切</li><li>沸水加盐 3g 和油 5ml，焯 30 秒捞出</li><li>热锅下油爆蒜 20 秒，下菜胆大火炒 90 秒</li><li>加蚝油 10ml 翻匀出锅</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">菜胆先焯再炒，中心熟得均匀又不会出太多水</div></div></div>
+      </div>
+    </details>
+    <div class="dn"><b>当天合计</b>（每人）　<span class="nk">1610 kcal</span>　蛋白 125.9g　脂肪 98.3g　碳水 58.3g　纤维 3.7g　钠 2650mg</div>
+    <div class="daynav"><a href="#d2">周二 →</a></div>
+  </section>
+  <section class="day" id="d2" data-date="2026-12-08">
+    <div class="dh">
+      <h2>周二　12/8</h2>
+      <div class="sub">随机配餐 · 潮汕<br>人盯锅 <b>59min</b>　总耗时 <b>90min</b>　3 道主菜 + 1 汤 + 1 青菜</div>
+    </div>
+    <h3>下 锅 与 备 菜</h3>
+    
+    <div class="tl"><div class="it"><div class="t">0:00</div><div class="c"><span class="tag">A</span>开火 潮汕萝卜炖牛腩（约90min）<br><em class="free">放上灶后可离开约 60 分钟</em></div></div><div class="it"><div class="t">0:02</div><div class="c"><span class="tag">B</span>开火 花生鸡脚汤（约90min）<br></div></div><div class="it"><div class="t">0:04</div><div class="c"><span class="tag">锅</span>开火 糟溜鱼片（约35min）<br></div></div><div class="it"><div class="t">0:06</div><div class="c"><span class="tag">A</span>开火 腐乳烙（约20min）<br></div></div><div class="it"><div class="t">0:08</div><div class="c"><span class="tag">A</span>开火 白灼菜心（约12min）<br></div></div><div class="it"><div class="t">1:32</div><div class="c"><span class="tag">A</span>上齐<br></div></div></div>
+    <div class="prep"><div class="psec">开火后趁空档备</div><div class="pr"><div class="pn">花生鸡脚汤<em>等火候时</em></div><ul><li>备料：鸡脚 600g、花生 100g 洗净处理好</li></ul></div><div class="pr"><div class="pn">糟溜鱼片<em>等火候时</em></div><ul><li>备料：鱼片 600g、木耳 60g 洗净处理好</li><li>鱼片用料酒和姜片抓匀，腌10分钟去腥</li></ul></div><div class="pr"><div class="pn">腐乳烙<em>等火候时</em></div><ul><li>备料：面粉 180g、鸡蛋 120g 洗净处理好</li><li>食材切好后用少许盐抓匀，静置5分钟出水</li><li>平底锅下油，中火</li></ul></div><div class="pr"><div class="pn">白灼菜心<em>等火候时</em></div><ul><li>备料：菜心 700g 洗净处理好</li><li>锅中烧开水，加姜片和少许油</li></ul></div></div>
+    <h3>菜 谱</h3>
+    
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周二 12/8</span><span class="role cam">主菜①</span>
+        <span class="nm">潮汕萝卜炖牛腩</span>
+        <div class="meta"><i>镜头菜</i><i>3岁可吃</i><i>煮</i><i>灶眼A</i><i>90min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">牛腩 700g　白萝卜 600g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">南姜、蒜、生抽、盐、八角</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">382 kcal</span> · 蛋白 44.2g · 脂肪 18.5g · 碳水 11.7g · 纤维 0.4g · 钠 1276mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>牛腩切 4cm 块，冷水下锅加姜焯 6min，冲净</li><li>热锅下牛腩煎 3min，加生抽 25ml、老抽 8ml 炒匀</li><li>加热水 1200ml、葱段、八角，大火滚 8min</li><li>转小火加盖炖 60min</li><li>白萝卜切滚刀块下锅，再炖 15min</li><li>盐 5g、白胡椒 1g 调味，牛腩切片装盘</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">萝卜后放才能保持形状；炖汁留出一碗拌饭</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周二 12/8</span><span class="role">主菜②</span>
+        <span class="nm">糟溜鱼片</span>
+        <div class="meta"><i>炒</i><i>灶眼A</i><i>35min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">鱼片 600g　木耳 60g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">糟卤、蛋清、生粉、黄酒、盐、花生油、水</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">315 kcal</span> · 蛋白 35.0g · 脂肪 11.6g · 碳水 18.9g · 纤维 5.4g · 钠 1308mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：鱼片 600g、木耳 60g 洗净处理好</li><li>鱼片用料酒和姜片抓匀，腌10分钟去腥</li><li>热锅下油，葱姜爆香，转大火</li><li>鱼片下锅快速翻动，鱼肉变白不透明、能用筷子整片剥落（约8分钟）</li><li>调糖适量、盐适量，翻匀让味道吃进食材</li><li>出锅前淋少许香油，装盘</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">鱼片破碎；注意：鱼片过老；注意：糟卤过咸</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周二 12/8</span><span class="role">主菜③</span>
+        <span class="nm">腐乳烙</span>
+        <div class="meta"><i>煎</i><i>灶眼A</i><i>20min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">面粉 180g　鸡蛋 120g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">腐乳、虾皮、葱、水、花生油</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">292 kcal</span> · 蛋白 15.3g · 脂肪 7.1g · 碳水 42.3g · 纤维 0.7g · 钠 930mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：面粉 180g、鸡蛋 120g 洗净处理好</li><li>食材切好后用少许盐抓匀，静置5分钟出水</li><li>平底锅下油，中火</li><li>面粉下锅摊平，一面煎6分钟至金黄，翻面再煎6分钟</li><li>判断熟度：无硬芯、能咬断不粘牙</li><li>出锅淋少许香油，装盘</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">腐乳过咸；注意：面糊粘锅</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周二 12/8</span><span class="role">汤</span>
+        <span class="nm">花生鸡脚汤</span>
+        <div class="meta"><i>炖</i><i>灶眼A</i><i>90min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">鸡脚 600g　花生 100g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">姜、盐、水</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">550 kcal</span> · 蛋白 46.4g · 脂肪 37.0g · 碳水 9.2g · 纤维 2.4g · 钠 358mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：鸡脚 600g、花生 100g 洗净处理好</li><li>焯水：冷水下锅，加姜片料酒煮开撇净浮沫后捞出</li><li>锅中加足量开水，放葱姜蒜，大火滚开</li><li>鸡脚下锅，转中小火煮49分钟</li><li>判断熟度：筷子插入腿根最厚处，流出的是清汁不是血水</li><li>调盐适量、生抽适量，撒葱花出锅</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">—</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周二 12/8</span><span class="role">青菜</span>
+        <span class="nm">白灼菜心</span>
+        <div class="meta"><i>3岁可吃</i><i>煮</i><i>灶眼A</i><i>12min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">菜心 700g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">盐、生抽、蚝油、花生油</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">60 kcal</span> · 蛋白 4.7g · 脂肪 1.7g · 碳水 8.8g · 纤维 2.7g · 钠 1003mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：菜心 700g 洗净处理好</li><li>锅中烧开水，加姜片和少许油</li><li>菜心下锅烫3分钟，捞出立刻过冷水</li><li>沥干摆盘，淋上生抽和热油</li><li>撒葱丝，趁热上桌</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">—</div></div></div>
+      </div>
+    </details>
+    <div class="dn"><b>当天合计</b>（每人）　<span class="nk">1599 kcal</span>　蛋白 145.7g　脂肪 75.8g　碳水 90.9g　纤维 11.6g　钠 4874mg</div>
+    <div class="daynav"><a href="#d1">← 周一</a><a href="#d3">周三 →</a></div>
+  </section>
+  <section class="day" id="d3" data-date="2026-12-09">
+    <div class="dh">
+      <h2>周三　12/9</h2>
+      <div class="sub">随机配餐 · 江浙<br>人盯锅 <b>55min</b>　总耗时 <b>90min</b>　3 道主菜 + 1 汤 + 1 青菜</div>
+    </div>
+    <h3>下 锅 与 备 菜</h3>
+    <div class="prep"><div class="psec">开火前先备好</div><div class="pr"><div class="pn">沙参玉竹瘦肉汤<em>开火前</em></div><ul><li>备料：猪瘦肉 400g、沙参 30g、玉竹 25g 洗净处理好</li></ul></div></div>
+    <div class="tl"><div class="it"><div class="t">0:00</div><div class="c"><span class="tag">A</span>开火 沙参玉竹瘦肉汤（约90min）<br></div></div><div class="it"><div class="t">0:02</div><div class="c"><span class="tag">B</span>开火 素鸡（约45min）<br><em class="free">放上灶后可离开约 20 分钟</em></div></div><div class="it"><div class="t">0:04</div><div class="c"><span class="tag">锅</span>开火 清蒸桂鱼（约30min）<br></div></div><div class="it"><div class="t">0:06</div><div class="c"><span class="tag">A</span>开火 砂锅豆腐煲（约30min）<br><em class="free">放上灶后可离开约 2 分钟</em></div></div><div class="it"><div class="t">0:08</div><div class="c"><span class="tag">B</span>开火 蒜蓉炒豆苗（约8min）<br></div></div><div class="it"><div class="t">0:36</div><div class="c"><span class="tag">A</span>上齐<br></div></div></div>
+    <div class="prep"><div class="psec">开火后趁空档备</div><div class="pr"><div class="pn">素鸡<em>等火候时</em></div><ul><li>备料：素鸡 600g 洗净处理好</li></ul></div><div class="pr"><div class="pn">清蒸桂鱼<em>等火候时</em></div><ul><li>备料：桂鱼 750g 洗净处理好</li><li>桂鱼用料酒和姜片抓匀，腌10分钟去腥</li><li>桂鱼铺盘，葱姜撒面</li></ul></div><div class="pr"><div class="pn">砂锅豆腐煲<em>等火候时</em></div><ul><li>海鲜菇去根洗净，嫩豆腐切 2cm 块</li></ul></div><div class="pr"><div class="pn">蒜蓉炒豆苗<em>等火候时</em></div><ul><li>豆苗去老根洗净，蒜切末</li></ul></div></div>
+    <h3>菜 谱</h3>
+    
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周三 12/9</span><span class="role cam">主菜①</span>
+        <span class="nm">素鸡</span>
+        <div class="meta"><i>镜头菜</i><i>3岁可吃</i><i>煎</i><i>灶眼A</i><i>45min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">素鸡 600g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">生抽、老抽、冰糖、黄酒、八角、桂皮、水、花生油</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">407 kcal</span> · 蛋白 30.8g · 脂肪 24.3g · 碳水 16.1g · 纤维 2.1g · 钠 1727mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：素鸡 600g 洗净处理好</li><li>焯水：冷水下锅，加姜片料酒煮开撇净浮沫后捞出</li><li>锅中下油，葱姜蒜爆香，加生抽老抽冰糖炒出香气</li><li>加开水没过素鸡，放香料包，大火滚开转小火卤24分钟</li><li>判断熟度：筷子插入腿根最厚处，流出的是清汁不是血水</li><li>关火在卤汁里泡20分钟，捞出斩件，淋一勺热卤汁</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">素鸡煎破；注意：卤汁过咸；注意：收汁粘锅</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周三 12/9</span><span class="role">主菜②</span>
+        <span class="nm">清蒸桂鱼</span>
+        <div class="meta"><i>做</i><i>灶眼A</i><i>30min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">桂鱼 750g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">姜、葱、蒸鱼豉油、花生油、盐</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">288 kcal</span> · 蛋白 45.5g · 脂肪 11.0g · 碳水 2.4g · 纤维 0.4g · 钠 904mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：桂鱼 750g 洗净处理好</li><li>桂鱼用料酒和姜片抓匀，腌10分钟去腥</li><li>桂鱼铺盘，葱姜撒面</li><li>水开后大火蒸18分钟</li><li>判断熟度：鱼肉变白不透明、能用筷子整片剥落</li><li>出锅淋少许热油和生抽，撒葱花</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">鱼皮粘盘；注意：蒸制过久肉质老；注意：出锅后汁水过多</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周三 12/9</span><span class="role">主菜③</span>
+        <span class="nm">砂锅豆腐煲</span>
+        <div class="meta"><i>3岁可吃</i><i>炖</i><i>灶眼A</i><i>30min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">北豆腐 650g　香菇 120g　白菜 250g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">生抽、蚝油、姜、蒜、葱、生粉、水</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">242 kcal</span> · 蛋白 26.6g · 脂肪 9.6g · 碳水 14.2g · 纤维 3.1g · 钠 732mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>海鲜菇去根洗净，嫩豆腐切 2cm 块</li><li>砂锅加油 10ml，爆姜片 30 秒</li><li>加水 500ml、生抽 10ml，煮沸后下海鲜菇</li><li>中火煮 5min，下豆腐再煮 5min</li><li>盐 3g 调味，撒葱花关火焖 2min</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">豆腐最后放，轻推锅身不要用铲子搅，形状才完整</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周三 12/9</span><span class="role">汤</span>
+        <span class="nm">沙参玉竹瘦肉汤</span>
+        <div class="meta"><i>炖</i><i>灶眼A</i><i>90min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">猪瘦肉 400g　沙参 30g　玉竹 25g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">红枣、姜、盐、水</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">196 kcal</span> · 蛋白 24.7g · 脂肪 7.6g · 碳水 7.6g · 纤维 1.0g · 钠 233mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：猪瘦肉 400g、沙参 30g、玉竹 25g 洗净处理好</li><li>焯水：冷水下锅，加姜片料酒煮开撇净浮沫后捞出</li><li>锅中加足量开水，放葱姜蒜，大火滚开</li><li>猪瘦肉下锅，转中小火煮49分钟</li><li>判断熟度：筷子能轻松插入最厚处、无血水渗出</li><li>调盐适量、生抽适量，撒葱花出锅</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">—</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周三 12/9</span><span class="role">青菜</span>
+        <span class="nm">蒜蓉炒豆苗</span>
+        <div class="meta"><i>3岁可吃</i><i>炒</i><i>灶眼B</i><i>8min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">豆苗 500g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">蒜、盐、油</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">65 kcal</span> · 蛋白 7.5g · 脂肪 2.1g · 碳水 5.9g · 纤维 0.1g · 钠 155mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>豆苗去老根洗净，蒜切末</li><li>热锅下油，蒜末炒 20 秒</li><li>下豆苗大火翻炒 90 秒</li><li>加盐 3g，翻 20 秒出锅</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">豆苗只需断生，超过 2 分钟会失去清香</div></div></div>
+      </div>
+    </details>
+    <div class="dn"><b>当天合计</b>（每人）　<span class="nk">1198 kcal</span>　蛋白 135.0g　脂肪 54.7g　碳水 46.2g　纤维 6.7g　钠 3751mg</div>
+    <div class="daynav"><a href="#d2">← 周二</a><a href="#d4">周四 →</a></div>
+  </section>
+  <section class="day" id="d4" data-date="2026-12-10">
+    <div class="dh">
+      <h2>周四　12/10</h2>
+      <div class="sub">随机配餐 · 潮汕<br>人盯锅 <b>59min</b>　总耗时 <b>70min</b>　3 道主菜 + 1 汤 + 1 青菜</div>
+    </div>
+    <h3>下 锅 与 备 菜</h3>
+    
+    <div class="tl"><div class="it"><div class="t">0:00</div><div class="c"><span class="tag">A</span>开火 南姜萝卜炖排骨（约70min）<br><em class="free">放上灶后可离开约 5 分钟</em></div></div><div class="it"><div class="t">0:02</div><div class="c"><span class="tag">B</span>开火 白切鸡（约55min）<br><em class="free">放上灶后可离开约 18 分钟</em></div></div><div class="it"><div class="t">0:04</div><div class="c"><span class="tag">锅</span>开火 宋嫂鱼羹（约35min）<br></div></div><div class="it"><div class="t">0:06</div><div class="c"><span class="tag">A</span>开火 清蒸多宝鱼（约22min）<br></div></div><div class="it"><div class="t">0:08</div><div class="c"><span class="tag">B</span>开火 清炒豆芽（约7min）<br></div></div><div class="it"><div class="t">0:39</div><div class="c"><span class="tag">A</span>上齐<br></div></div></div>
+    <div class="prep"><div class="psec">开火后趁空档备</div><div class="pr"><div class="pn">白切鸡<em>等火候时</em></div><ul><li>鸡洗净，鸡腔塞姜片葱段</li></ul></div><div class="pr"><div class="pn">宋嫂鱼羹<em>等火候时</em></div><ul><li>备料：鳜鱼 500g、火腿 60g、香菇 50g、笋 80g 洗净处理好</li><li>食材洗净沥干备用</li></ul></div><div class="pr"><div class="pn">清蒸多宝鱼<em>等火候时</em></div><ul><li>备料：多宝鱼 750g 洗净处理好</li><li>多宝鱼用料酒和姜片抓匀，腌10分钟去腥</li><li>多宝鱼铺盘，葱姜撒面</li></ul></div><div class="pr"><div class="pn">清炒豆芽<em>等火候时</em></div><ul><li>豆芽冲洗沥干，蒜苗切 4cm 段，蒜切末</li></ul></div></div>
+    <h3>菜 谱</h3>
+    
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周四 12/10</span><span class="role cam">主菜①</span>
+        <span class="nm">南姜萝卜炖排骨</span>
+        <div class="meta"><i>镜头菜</i><i>3岁可吃</i><i>煮</i><i>灶眼A</i><i>70min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">猪排骨 700g　白萝卜 500g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">南姜、盐、白胡椒、葱</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">582 kcal</span> · 蛋白 39.6g · 脂肪 42.9g · 碳水 11.0g · 纤维 0.4g · 钠 501mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>排骨斩 4cm 段，冷水下锅，加姜焯 5min，冲净浮沫</li><li>白萝卜去皮切 3cm 块，南姜切 5 片</li><li>砂锅下排骨、萝卜、南姜和热水，水面高过食材 2cm</li><li>大火滚 10min，转小火加盖炖 70min</li><li>加生抽 15ml、鱼露 8ml，再炖 5min</li><li>出锅前加盐 3g、白胡椒 1g，排骨夹出拆小块给孩子</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">南姜先煮出香味再调鱼露，汤会清甜不腥</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周四 12/10</span><span class="role">主菜②</span>
+        <span class="nm">清蒸多宝鱼</span>
+        <div class="meta"><i>蒸</i><i>灶眼A</i><i>22min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">多宝鱼 750g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">姜、葱、蒸鱼豉油、花生油、盐</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">224 kcal</span> · 蛋白 41.1g · 脂肪 4.6g · 碳水 2.1g · 纤维 0.3g · 钠 818mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：多宝鱼 750g 洗净处理好</li><li>多宝鱼用料酒和姜片抓匀，腌10分钟去腥</li><li>多宝鱼铺盘，葱姜撒面</li><li>水开后大火蒸13分钟</li><li>判断熟度：鱼肉变白不透明、能用筷子整片剥落</li><li>出锅淋少许热油和生抽，撒葱花</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">鱼皮易破；注意：蒸过火出水</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周四 12/10</span><span class="role">主菜③</span>
+        <span class="nm">白切鸡</span>
+        <div class="meta"><i>煮</i><i>灶眼A</i><i>55min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">鸡 1200g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">姜、葱、沙姜、盐、花生油、生抽</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">553 kcal</span> · 蛋白 73.6g · 脂肪 26.2g · 碳水 6.3g · 纤维 0.6g · 钠 1083mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>鸡洗净，鸡腔塞姜片葱段</li><li>大锅水烧至微沸不滚（90-95℃，锅边冒小泡）</li><li>三提三放：抓住鸡头浸入10秒提起，重复3次</li><li>整鸡浸入，盖盖关火浸25分钟（1公斤记25分钟）</li><li>捞出立刻投入冰水，浸10分钟</li><li>晾干斩件摆盘</li><li>沙姜粉+盐+烧至冒烟的热花生油泼香做蘸酱</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">水不能大滚，滚了皮就破；浸泡时间按重量算；冰水必须有冰块，皮才爽</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周四 12/10</span><span class="role">汤</span>
+        <span class="nm">宋嫂鱼羹</span>
+        <div class="meta"><i>煮</i><i>灶眼A</i><i>35min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">鳜鱼 500g　火腿 60g　香菇 50g　笋 80g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">姜、葱、料酒、生抽、生粉、鸡蛋、高汤、盐</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">360 kcal</span> · 蛋白 36.7g · 脂肪 18.5g · 碳水 11.7g · 纤维 1.2g · 钠 2287mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：鳜鱼 500g、火腿 60g、香菇 50g、笋 80g 洗净处理好</li><li>食材洗净沥干备用</li><li>锅中加足量开水，放葱姜蒜，大火滚开</li><li>鳜鱼下锅，转中小火煮19分钟</li><li>判断熟度：鱼肉变白不透明、能用筷子整片剥落</li><li>调盐适量、生抽适量，撒葱花出锅</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">鱼肉有腥味；注意：勾芡结块；注意：蛋花过老</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周四 12/10</span><span class="role">青菜</span>
+        <span class="nm">清炒豆芽</span>
+        <div class="meta"><i>3岁可吃</i><i>炒</i><i>灶眼B</i><i>7min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">绿豆芽 650g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">蒜、油、盐、白醋</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">50 kcal</span> · 蛋白 3.6g · 脂肪 1.4g · 碳水 6.7g · 纤维 2.4g · 钠 173mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>豆芽冲洗沥干，蒜苗切 4cm 段，蒜切末</li><li>热锅下油，蒜末炒 20 秒</li><li>下豆芽大火炒 90 秒，再下蒜苗炒 40 秒</li><li>加盐 3g、生抽 5ml，翻 20 秒出锅</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">豆芽一定沥干，全程大火快炒才会爽脆不出水</div></div></div>
+      </div>
+    </details>
+    <div class="dn"><b>当天合计</b>（每人）　<span class="nk">1767 kcal</span>　蛋白 194.5g　脂肪 93.6g　碳水 37.9g　纤维 4.9g　钠 4862mg</div>
+    <div class="daynav"><a href="#d3">← 周三</a><a href="#d5">周五 →</a></div>
+  </section>
+  <section class="day" id="d5" data-date="2026-12-11">
+    <div class="dh">
+      <h2>周五　12/11</h2>
+      <div class="sub">随机配餐 · 北方<br>人盯锅 <b>48min</b>　总耗时 <b>65min</b>　3 道主菜 + 1 汤 + 1 青菜</div>
+    </div>
+    <h3>下 锅 与 备 菜</h3>
+    <div class="prep"><div class="psec">开火前先备好</div><div class="pr"><div class="pn">酸菜白肉<em>开火前</em></div><ul><li>备料：五花肉 600g、东北酸菜 600g 洗净处理好</li><li>五花肉加生抽、清水抓匀，腌15分钟</li></ul></div></div>
+    <div class="tl"><div class="it"><div class="t">0:00</div><div class="c"><span class="tag">A</span>开火 酸菜白肉（约65min）<br></div></div><div class="it"><div class="t">0:02</div><div class="c"><span class="tag">B</span>开火 西洋菜蜜枣汤（约60min）<br></div></div><div class="it"><div class="t">0:04</div><div class="c"><span class="tag">锅</span>开火 豉油皇煎虾（约20min）<br></div></div><div class="it"><div class="t">0:06</div><div class="c"><span class="tag">A</span>开火 上汤浸菠菜（约20min）<br></div></div><div class="it"><div class="t">0:08</div><div class="c"><span class="tag">B</span>开火 虾皮葱香煎豆腐（约18min）<br><em class="free">放上灶后可离开约 5 分钟</em></div></div><div class="it"><div class="t">0:26</div><div class="c"><span class="tag">A</span>上齐<br></div></div></div>
+    <div class="prep"><div class="psec">开火后趁空档备</div><div class="pr"><div class="pn">西洋菜蜜枣汤<em>等火候时</em></div><ul><li>备料：西洋菜 500g、蜜枣 50g、猪瘦肉 300g 洗净处理好</li><li>食材洗净沥干备用</li></ul></div><div class="pr"><div class="pn">豉油皇煎虾<em>等火候时</em></div><ul><li>备料：鲜虾 700g 洗净处理好</li><li>鲜虾用料酒和姜片抓匀，腌10分钟去腥</li></ul></div><div class="pr"><div class="pn">上汤浸菠菜<em>等火候时</em></div><ul><li>备料：菠菜 650g、香菇 80g、胡萝卜 80g 洗净处理好</li><li>食材洗净沥干备用</li></ul></div><div class="pr"><div class="pn">虾皮葱香煎豆腐<em>等火候时</em></div><ul><li>豆腐切 2cm 厚片，厨房纸压干水分</li></ul></div></div>
+    <h3>菜 谱</h3>
+    
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周五 12/11</span><span class="role cam">主菜①</span>
+        <span class="nm">酸菜白肉</span>
+        <div class="meta"><i>镜头菜</i><i>3岁可吃</i><i>煮</i><i>灶眼A</i><i>65min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">五花肉 600g　东北酸菜 600g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">粉丝、姜、葱、白胡椒、盐、水</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">681 kcal</span> · 蛋白 29.9g · 脂肪 54.4g · 碳水 18.6g · 纤维 2.7g · 钠 2775mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：五花肉 600g、东北酸菜 600g 洗净处理好</li><li>五花肉加生抽、清水抓匀，腌15分钟</li><li>热锅下油，葱姜蒜爆香，转中大火</li><li>五花肉下锅滑炒到变色，表面变色、切面刚不见血水就停，再久就柴（约8分钟）</li><li>调生抽适量、老抽适量、糖适量，翻匀让味道吃进食材</li><li>出锅前淋少许香油，装盘</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">酸菜未冲洗过咸；注意：白肉切厚不易熟</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周五 12/11</span><span class="role">主菜②</span>
+        <span class="nm">豉油皇煎虾</span>
+        <div class="meta"><i>煎</i><i>灶眼A</i><i>20min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">鲜虾 700g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">生抽、老抽、糖、姜、葱、花生油</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">228 kcal</span> · 蛋白 39.7g · 脂肪 3.2g · 碳水 10.0g · 纤维 0.2g · 钠 1019mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：鲜虾 700g 洗净处理好</li><li>鲜虾用料酒和姜片抓匀，腌10分钟去腥</li><li>平底锅下油，大火</li><li>鲜虾下锅摊平，一面煎6分钟至金黄，翻面再煎6分钟</li><li>判断熟度：虾身弯曲变红、肉质由透明转白</li><li>出锅淋少许香油，装盘</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">虾身水分未擦干溅油；注意：煎制过久变老；注意：豉油汁烧焦</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周五 12/11</span><span class="role">主菜③</span>
+        <span class="nm">虾皮葱香煎豆腐</span>
+        <div class="meta"><i>3岁可吃</i><i>煎</i><i>灶眼B</i><i>18min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">老豆腐 500g　虾皮 20g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">葱、生抽、盐、油</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">163 kcal</span> · 蛋白 12.2g · 脂肪 10.5g · 碳水 6.5g · 纤维 0.1g · 钠 751mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>豆腐切 2cm 厚片，厨房纸压干水分</li><li>平底锅下油，豆腐中火每面煎 3min</li><li>撒虾皮和葱白，翻炒 1min</li><li>加生抽 15ml、热水 30ml，盖盖小火 5min，撒葱绿</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">豆腐先压干再煎不粘锅，虾皮本身有咸味不用另加盐</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周五 12/11</span><span class="role">汤</span>
+        <span class="nm">西洋菜蜜枣汤</span>
+        <div class="meta"><i>炖</i><i>灶眼A</i><i>60min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">西洋菜 500g　蜜枣 50g　猪瘦肉 300g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">姜、盐、水</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">204 kcal</span> · 蛋白 21.9g · 脂肪 5.8g · 碳水 18.0g · 纤维 3.0g · 钠 309mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：西洋菜 500g、蜜枣 50g、猪瘦肉 300g 洗净处理好</li><li>食材洗净沥干备用</li><li>锅中加足量开水，放葱姜蒜，大火滚开</li><li>西洋菜下锅，转中小火煮33分钟</li><li>判断熟度：叶子塌软、颜色转深绿</li><li>调盐适量、生抽适量，撒葱花出锅</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">—</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周五 12/11</span><span class="role">青菜</span>
+        <span class="nm">上汤浸菠菜</span>
+        <div class="meta"><i>3岁可吃</i><i>煮</i><i>灶眼A</i><i>20min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">菠菜 650g　香菇 80g　胡萝卜 80g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">高汤、姜、盐、花生油</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">84 kcal</span> · 蛋白 6.5g · 脂肪 1.7g · 碳水 12.9g · 纤维 4.4g · 钠 779mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：菠菜 650g、香菇 80g、胡萝卜 80g 洗净处理好</li><li>食材洗净沥干备用</li><li>锅中加足量开水，放葱姜，大火滚开</li><li>菠菜下锅，转中小火煮12分钟</li><li>判断熟度：叶子塌软、颜色转深绿</li><li>调盐适量，撒葱花出锅</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">菠菜浸煮过久发黄；注意：上汤过咸</div></div></div>
+      </div>
+    </details>
+    <div class="dn"><b>当天合计</b>（每人）　<span class="nk">1360 kcal</span>　蛋白 110.2g　脂肪 75.6g　碳水 66.0g　纤维 10.6g　钠 5633mg</div>
+    <div class="daynav"><a href="#d4">← 周四</a><a href="#d6">周六 →</a></div>
+  </section>
+  <section class="day" id="d6" data-date="2026-12-12">
+    <div class="dh">
+      <h2>周六　12/12</h2>
+      <div class="sub">随机配餐 · 东南亚<br>人盯锅 <b>56min</b>　总耗时 <b>40min</b>　3 道主菜 + 1 汤 + 1 青菜</div>
+    </div>
+    <h3>下 锅 与 备 菜</h3>
+    <div class="prep"><div class="psec">开火前先备好</div><div class="pr"><div class="pn">卤水蛋<em>开火前</em></div><ul><li>备料：鸡蛋 300g 洗净处理好</li><li>食材洗净沥干备用</li></ul></div></div>
+    <div class="tl"><div class="it"><div class="t">0:00</div><div class="c"><span class="tag">A</span>开火 卤水蛋（约40min）<br><em class="free">放上灶后可离开约 20 分钟</em></div></div><div class="it"><div class="t">0:02</div><div class="c"><span class="tag">B</span>开火 越南香茅鸡（约35min）<br></div></div><div class="it"><div class="t">0:04</div><div class="c"><span class="tag">锅</span>开火 三及第汤（约25min）<br></div></div><div class="it"><div class="t">0:06</div><div class="c"><span class="tag">A</span>开火 炒薄壳（约12min）<br></div></div><div class="it"><div class="t">0:08</div><div class="c"><span class="tag">B</span>开火 炒菜心（约8min）<br></div></div><div class="it"><div class="t">0:29</div><div class="c"><span class="tag">A</span>上齐<br></div></div></div>
+    <div class="prep"><div class="psec">开火后趁空档备</div><div class="pr"><div class="pn">三及第汤<em>等火候时</em></div><ul><li>备料：猪肝 220g、猪肉瘦肉 250g、猪粉肠 220g、枸杞叶 250g 洗净处理好</li></ul></div><div class="pr"><div class="pn">炒薄壳<em>等火候时</em></div><ul><li>备料：薄壳 900g 洗净处理好</li><li>食材切好后用少许盐抓匀，静置5分钟出水</li></ul></div><div class="pr"><div class="pn">炒菜心<em>等火候时</em></div><ul><li>备料：菜心 650g 洗净处理好</li><li>食材切好后用少许盐抓匀，静置5分钟出水</li></ul></div></div>
+    <h3>菜 谱</h3>
+    
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周六 12/12</span><span class="role cam">主菜①</span>
+        <span class="nm">越南香茅鸡</span>
+        <div class="meta"><i>镜头菜</i><i>3岁可吃</i><i>煎</i><i>灶眼B</i><i>35min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">鸡腿肉 800g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">香茅、蒜、鱼露、糖、蜂蜜、油、青柠</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">516 kcal</span> · 蛋白 39.6g · 脂肪 33.0g · 碳水 16.4g · 纤维 0.4g · 钠 854mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>鸡腿肉 800g 去骨切 4cm 见方的块，用叉子在肉面扎几下（厚薄一致烤得才匀）（约 6 分钟）</li><li>香茅 50g 剥掉外层硬壳只留白芯，切 2mm 片再剁成细末，蒜 25g 切末（约 2 分钟）</li><li>鱼露 30g、糖 15g、蜂蜜 20g、油 30g、香茅末、蒜末搅到糖化开，倒进鸡块抓 1 分钟到每块都裹上酱，冷藏 15 分钟</li><li>烤箱 200℃ 预热 5 分钟，烤盘垫纸把鸡块摊开不叠</li><li>中层烤 10 分钟到表面金黄带焦糖色、筷子扎最厚处没有粉色汁水</li><li>出炉静置 2 分钟再挤青柠 30g 的汁（刚出炉就挤会被余温逼出苦味）</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip"></div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周六 12/12</span><span class="role">主菜②</span>
+        <span class="nm">卤水蛋</span>
+        <div class="meta"><i>3岁可吃</i><i>煮</i><i>灶眼A</i><i>40min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">鸡蛋 300g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">生抽、老抽、冰糖、鱼露、八角、桂皮、南姜、水</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">158 kcal</span> · 蛋白 13.0g · 脂肪 7.9g · 碳水 9.2g · 纤维 0.6g · 钠 1250mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：鸡蛋 300g 洗净处理好</li><li>食材洗净沥干备用</li><li>锅中下油，葱姜蒜爆香，加生抽老抽冰糖炒出香气</li><li>加开水没过鸡蛋，放香料包，大火滚开转小火卤22分钟</li><li>判断熟度：凝固成块、中心不流动</li><li>关火在卤汁里泡20分钟，捞出斩件，淋一勺热卤汁</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">蛋壳剥破；注意：卤汁过咸</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周六 12/12</span><span class="role">主菜③</span>
+        <span class="nm">炒薄壳</span>
+        <div class="meta"><i>炒</i><i>灶眼A</i><i>12min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">薄壳 900g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">蒜、姜、葱、鱼露、花生油、小米辣</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">193 kcal</span> · 蛋白 27.7g · 脂肪 4.3g · 碳水 11.8g · 纤维 0.4g · 钠 1176mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：薄壳 900g 洗净处理好</li><li>食材切好后用少许盐抓匀，静置5分钟出水</li><li>热锅下油，葱姜蒜爆香，转中火</li><li>薄壳下锅翻炒，边缘半透明、能压出汁（约3分钟）</li><li>调盐适量、生抽适量，翻匀让味道吃进食材</li><li>出锅前淋少许香油，装盘</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">薄壳吐沙不净；注意：开口后炒过火</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周六 12/12</span><span class="role">汤</span>
+        <span class="nm">三及第汤</span>
+        <div class="meta"><i>做</i><i>灶眼A</i><i>25min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">猪肝 220g　猪肉瘦肉 250g　猪粉肠 220g　枸杞叶 250g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">姜、盐、胡椒粉、料酒、水</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">487 kcal</span> · 蛋白 34.1g · 脂肪 36.4g · 碳水 7.7g · 纤维 0.3g · 钠 474mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：猪肝 220g、猪肉瘦肉 250g、猪粉肠 220g、枸杞叶 250g 洗净处理好</li><li>焯水：冷水下锅，加姜片料酒煮开撇净浮沫后捞出</li><li>锅中加足量开水，放葱姜蒜，大火滚开</li><li>猪肉瘦肉下锅，转中小火煮13分钟</li><li>判断熟度：筷子能轻松插入最厚处、无血水渗出</li><li>调盐适量、生抽适量，撒葱花出锅</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">—</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周六 12/12</span><span class="role">青菜</span>
+        <span class="nm">炒菜心</span>
+        <div class="meta"><i>3岁可吃</i><i>炒</i><i>灶眼B</i><i>8min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">菜心 650g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">蒜、油、盐、蚝油</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">59 kcal</span> · 蛋白 4.2g · 脂肪 1.8g · 碳水 8.8g · 纤维 2.6g · 钠 338mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：菜心 650g 洗净处理好</li><li>食材切好后用少许盐抓匀，静置5分钟出水</li><li>热锅下油，葱姜蒜爆香，转大火</li><li>菜心下锅快炒，叶子塌软、颜色转深绿（约2分钟）</li><li>调盐适量、生抽适量，翻匀让味道吃进食材</li><li>出锅前淋少许香油，装盘</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">—</div></div></div>
+      </div>
+    </details>
+    <div class="dn"><b>当天合计</b>（每人）　<span class="nk">1412 kcal</span>　蛋白 118.7g　脂肪 83.3g　碳水 53.9g　纤维 4.3g　钠 4092mg</div>
+    <div class="daynav"><a href="#d5">← 周五</a><a href="#d7">周日 →</a></div>
+  </section>
+  <section class="day" id="d7" data-date="2026-12-13">
+    <div class="dh">
+      <h2>周日　12/13</h2>
+      <div class="sub">随机配餐 · 北方<br>人盯锅 <b>59min</b>　总耗时 <b>55min</b>　3 道主菜 + 1 汤 + 1 青菜</div>
+    </div>
+    <h3>下 锅 与 备 菜</h3>
+    
+    <div class="tl"><div class="it"><div class="t">0:00</div><div class="c"><span class="tag">A</span>开火 四喜烤麸（约55min）<br><em class="free">放上灶后可离开约 18 分钟</em></div></div><div class="it"><div class="t">0:02</div><div class="c"><span class="tag">B</span>开火 东北乱炖（约50min）<br></div></div><div class="it"><div class="t">0:04</div><div class="c"><span class="tag">锅</span>开火 清蒸大闸蟹（约25min）<br></div></div><div class="it"><div class="t">0:06</div><div class="c"><span class="tag">B</span>开火 萝卜丝肉丸汤（约25min）<br></div></div><div class="it"><div class="t">0:08</div><div class="c"><span class="tag">A</span>开火 蚝油生菜（约12min）<br></div></div><div class="it"><div class="t">0:31</div><div class="c"><span class="tag">A</span>上齐<br></div></div></div>
+    <div class="prep"><div class="psec">开火后趁空档备</div><div class="pr"><div class="pn">东北乱炖<em>等火候时</em></div><ul><li>备料：排骨 500g、土豆 350g、茄子 250g、玉米 250g 洗净处理好</li></ul></div><div class="pr"><div class="pn">清蒸大闸蟹<em>等火候时</em></div><ul><li>备料：大闸蟹 1000g 洗净处理好</li><li>大闸蟹用料酒和姜片抓匀，腌10分钟去腥</li><li>大闸蟹铺盘，葱姜撒面</li></ul></div><div class="pr"><div class="pn">萝卜丝肉丸汤<em>等火候时</em></div><ul><li>猪肉末加生粉 8g、盐 1g，顺一个方向搅 2min</li><li>白萝卜切 2mm 细丝，姜切 3 片</li></ul></div><div class="pr"><div class="pn">蚝油生菜<em>等火候时</em></div><ul><li>掰开洗净沥干</li></ul></div></div>
+    <h3>菜 谱</h3>
+    
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周日 12/13</span><span class="role cam">主菜①</span>
+        <span class="nm">东北乱炖</span>
+        <div class="meta"><i>镜头菜</i><i>3岁可吃</i><i>煮</i><i>灶眼A</i><i>50min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">排骨 500g　土豆 350g　茄子 250g　玉米 250g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">豆角、番茄、葱、姜、生抽、盐、食用油、水</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">688 kcal</span> · 蛋白 36.6g · 脂肪 39.5g · 碳水 50.1g · 纤维 6.5g · 钠 906mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：排骨 500g、土豆 350g、茄子 250g、玉米 250g 洗净处理好</li><li>焯水：冷水下锅，加姜片料酒煮开撇净浮沫后捞出</li><li>锅中下油，葱姜蒜爆香，排骨下锅煎至表面变色</li><li>加盐、生抽 各一勺和开水没过食材，大火滚开转小火27分钟</li><li>判断熟度：筷子能轻松插入最厚处、无血水渗出</li><li>大火收汁至浓稠挂勺，淋少许香油，装盘</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">食材成熟度不一；注意：汤汁过多</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周日 12/13</span><span class="role">主菜②</span>
+        <span class="nm">清蒸大闸蟹</span>
+        <div class="meta"><i>蒸</i><i>灶眼A</i><i>25min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">大闸蟹 1000g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">姜、香醋、黄酒</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">481 kcal</span> · 蛋白 63.0g · 脂肪 23.0g · 碳水 4.5g · 纤维 0.2g · 钠 607mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：大闸蟹 1000g 洗净处理好</li><li>大闸蟹用料酒和姜片抓匀，腌10分钟去腥</li><li>大闸蟹铺盘，葱姜撒面</li><li>水开后大火蒸15分钟</li><li>判断熟度：蟹壳转红、蟹肉变白</li><li>出锅淋少许热油和生抽，撒葱花</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">—</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周日 12/13</span><span class="role">主菜③</span>
+        <span class="nm">四喜烤麸</span>
+        <div class="meta"><i>炒</i><i>灶眼A</i><i>55min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">烤麸 450g　木耳 60g　香菇 80g　笋 120g　花生 80g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">生抽、老抽、冰糖、黄酒、花生油、水</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">464 kcal</span> · 蛋白 35.0g · 脂肪 18.8g · 碳水 42.1g · 纤维 8.9g · 钠 1377mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>备料：烤麸 450g、木耳 60g、香菇 80g、笋 120g、花生 80g 洗净处理好</li><li>食材洗净沥干备用</li><li>锅中下油，葱姜蒜爆香，烤麸下锅煎至表面变色</li><li>加盐、生抽 各一勺和开水没过食材，大火滚开转小火30分钟</li><li>判断熟度：边缘半透明、能压出汁</li><li>大火收汁至浓稠挂勺，淋少许香油，装盘</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">烤麸腥味未除；注意：炸不透；注意：汤汁收干</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周日 12/13</span><span class="role">汤</span>
+        <span class="nm">萝卜丝肉丸汤</span>
+        <div class="meta"><i>3岁可吃</i><i>煮</i><i>灶眼B</i><i>25min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">白萝卜 500g　猪肉丸 350g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">姜、盐、白胡椒、葱、水</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">236 kcal</span> · 蛋白 14.8g · 脂肪 14.8g · 碳水 12.0g · 纤维 0.2g · 钠 872mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>猪肉末加生粉 8g、盐 1g，顺一个方向搅 2min</li><li>白萝卜切 2mm 细丝，姜切 3 片</li><li>锅中加水 900ml 和姜，水沸后下萝卜丝滚 5min</li><li>肉末挤成 2cm 小丸子，逐个下锅滚 5min</li><li>加盐 3g、白胡椒 0.5g，撒葱花</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">肉丸做小一点，孩子容易咬，熟得也均匀</div></div></div>
+      </div>
+    </details>
+    <details class="dish" open>
+      <summary>
+        <span class="dchip">周日 12/13</span><span class="role">青菜</span>
+        <span class="nm">蚝油生菜</span>
+        <div class="meta"><i>3岁可吃</i><i>煮</i><i>灶眼A</i><i>12min</i></div>
+      </summary>
+      <div class="body">
+        <div class="row"><div class="k">主 料</div><div class="v">生菜 650g</div></div><div class="row"><div class="k">调 料</div><div class="v dim">蚝油、生抽、糖、生粉、水、花生油</div></div><div class="row"><div class="k">营 养</div><div class="v"><span class="nk">50 kcal</span> · 蛋白 3.4g · 脂肪 1.5g · 碳水 6.6g · 纤维 0.0g · 钠 509mg<span class="nsub">（每人，整锅÷3.35）</span></div></div>
+        <div class="row"><div class="k">做 法</div><div class="v"><ol><li>掰开洗净沥干</li><li>沸水加盐 + 油，焯 15 秒捞出沥干装盘</li><li>爆蒜，加蚝油 + 2 勺水 + 糖烧开，淋在生菜上</li></ol></div></div>
+        <div class="row"><div class="k">关 键</div><div class="v"><div class="tip">只焯 15 秒；酱汁现烧现淋，凉的淋上去会腥</div></div></div>
+      </div>
+    </details>
+    <div class="dn"><b>当天合计</b>（每人）　<span class="nk">1919 kcal</span>　蛋白 152.9g　脂肪 97.7g　碳水 115.3g　纤维 15.9g　钠 4271mg</div>
+    <div class="daynav"><a href="#d6">← 周六</a></div>
+  </section>
+  <div class="foot">点菜品标题可收起 / 展开　·　青菜永远是最后 3 分钟做<br>
+  <span style="color:#d0d0cc">更新于 2026-12-05 17:25</span></div>
+</div>
+
+<script>
+(function(){
+  var nav = document.querySelector('nav');
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  function target(a){ return document.querySelector(a.getAttribute('href')); }
+  function sync(){
+    var secs = links.map(target);
+    var y = (window.pageYOffset || document.documentElement.scrollTop || 0) + 140, idx = 0;
+    for (var i=0;i<secs.length;i++){ if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function(a,i){ a.classList.toggle('on', i===idx); });
+  }
+  links.forEach(function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var el = target(a);
+      if (el) el.scrollIntoView({block:'start'});
+      if (history.replaceState) history.replaceState(null,'',a.getAttribute('href'));
+      sync();
+    });
+  });
+  var t;
+  window.addEventListener('scroll', function(){ clearTimeout(t); t=setTimeout(sync,60); }, {passive:true});
+  window.addEventListener('load', sync);
+  sync();
+  if (location.hash){ var el=document.querySelector(location.hash); if(el) setTimeout(function(){el.scrollIntoView();},80); }
+
+  // ===== 推荐菜单：隐藏已过去的日期（按设备本地日期）=====
+  function pad2(n){ return ("0"+n).slice(-2); }
+  function todayKey(){ var d=new Date(); return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate()); }
+  (function(){
+    var today = todayKey();
+    var secs = document.querySelectorAll("section.day[data-date]");
+    var hidden = 0;
+    var _today = new Date();
+    secs.forEach(function(sec){
+      var dk = sec.getAttribute("data-date");
+      if (dk && dk < today){
+        sec.style.display = "none";
+        hidden++;
+        var nap = document.querySelector('nav a[href="#'+sec.id+'"]');
+        if (nap) nap.style.display = "none";
+      }
+    });
+    if (hidden){
+      var note = document.createElement("div");
+      note.style.cssText = "text-align:center;font-size:12px;color:#9a9a95;padding:8px 0 2px;";
+      note.textContent = "已隐藏 " + hidden + " 天（日期已过）";
+      var wrap = document.querySelector(".wrap");
+      if (wrap) wrap.insertBefore(note, wrap.firstChild);
+    }
+  })();
+})();
+</script>
+
+<script src="../sync.js" defer></script>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('../sw.js', {updateViaCache:'none'}).catch(function(){});
+}
+</script>
+<script>
+/* 顶栏刷新：这一页是静态生成的，刷新即重新拉取云端并重载 */
+(function(){
+  var b = document.getElementById('tbRf');
+  if(!b) return;
+  b.onclick = function(ev){
+    ev.preventDefault();
+    if(window.RBSYNC && RBSYNC.pullNow){
+      b.classList.add('busy'); b.textContent = '刷新中…';
+      RBSYNC.pullNow().then(function(){ location.reload(); }).catch(function(){
+        b.classList.remove('busy'); b.textContent = '刷新失败';
+        setTimeout(function(){ b.textContent = '↻ 刷新'; }, 1500);
+      });
+    } else {
+      location.reload();
+    }
+  };
+})();
+</script>
+<script>
+/* 下载 PDF：点击后转圈；浏览器开始下载就恢复（无法精确感知，用超时兜底） */
+(function(){
+  var a = document.getElementById('pdfDl');
+  if(!a) return;
+  a.addEventListener('click', function(){
+    if(a.classList.contains('loading')) return;
+    a.classList.add('loading');
+    var done = function(){ setTimeout(function(){ a.classList.remove('loading'); }, 4500); };
+    setTimeout(done, 300);
+    setTimeout(function(){ a.classList.remove('loading'); }, 9000);
+  });
+})();
+</script>
+</body></html>
