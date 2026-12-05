@@ -1,4 +1,4 @@
-const VER = '20261205172618';
+const VER = '20261205172930';
 const CACHE = 'rb-' + VER;
 
 const PRECACHE = [
