@@ -3,7 +3,7 @@
  "code": "H1-11-05",
  "week": "2026-12-07 – 2026-12-13",
  "family": "伯明翰809",
- "generated": "2026-12-06T00:40:24",
+ "generated": "2026-12-07T00:46:04",
  "source": "健康减肥/01-事实/饮食/餐单.csv + 食谱库.csv",
  "nutrition_basis": "整份（一餐全部食材，非家庭整锅）",
  "servings_hint": 1.0,
@@ -15,166 +15,169 @@
    "weekday": "周一",
    "iso_date": "2026-12-07",
    "theme": "有氧日",
-   "active_min": 35,
-   "total_min": 50,
+   "active_min": 28,
+   "total_min": 43,
    "dishes": [
     {
      "role": "简餐",
-     "name": "空气炸锅鸡肉三明治配是拉差蛋黄酱",
+     "name": "酸奶碗·希腊酸奶+提子+燕麦+肉桂粉+杏仁",
+     "cook_min": 3,
+     "camera": false,
+     "kid_ok": false,
+     "ing": [
+      {
+       "name": "希腊酸奶",
+       "qty": 200.0,
+       "unit": "g",
+       "buy": 200.0,
+       "whole": null
+      },
+      {
+       "name": "提子",
+       "qty": 100.0,
+       "unit": "g",
+       "buy": 100.0,
+       "whole": null
+      },
+      {
+       "name": "燕麦",
+       "qty": 40.0,
+       "unit": "g",
+       "buy": 40.0,
+       "whole": null
+      },
+      {
+       "name": "肉桂粉",
+       "qty": 8.0,
+       "unit": "g",
+       "buy": 8.0,
+       "whole": null
+      },
+      {
+       "name": "杏仁",
+       "qty": 10.0,
+       "unit": "g",
+       "buy": 10.0,
+       "whole": null
+      }
+     ],
+     "pantry": [],
+     "pantry_missing": [],
+     "caveat": "",
+     "nutrition": {
+      "kcal_total": 408.0,
+      "protein_total": 18.9,
+      "fat_total": 5.4,
+      "carb_total": 71.0,
+      "fiber_total": 7.4,
+      "sodium_total": 159.0,
+      "sat_fat_total": 0.3
+     },
+     "edible_grams": 358.0,
+     "per100g": {
+      "kcal_total": 114.0,
+      "protein_total": 5.3,
+      "fat_total": 1.5,
+      "carb_total": 19.8,
+      "fiber_total": 2.1,
+      "sodium_total": 44.4,
+      "sat_fat_total": 0.1
+     },
+     "nutrition_known": true,
+     "steps": [
+      "希腊酸奶 200g 倒入碗中，用勺背压平",
+      "燕麦 40g 拌入碗中",
+      "提子 100g：洗净，对半切，铺在表面",
+      "肉桂粉 8g 撒在表面",
+      "杏仁 10g：略压碎，撒在最上层。"
+     ],
+     "serving_g": 358.0,
+     "recipe_id": "R9027",
+     "portion_multiplier": 1.0
+    },
+    {
+     "role": "主菜",
+     "name": "牛肉白芸豆羽衣甘蓝炖",
      "cook_min": 15,
      "camera": false,
      "kid_ok": false,
      "ing": [
       {
-       "name": "鸡胸肉",
-       "qty": 113.2,
+       "name": "牛肉末",
+       "qty": 184.8,
        "unit": "g",
-       "buy": 113.2,
+       "buy": 184.8,
        "whole": null
       },
       {
-       "name": "鸡蛋",
-       "qty": 12.5,
+       "name": "白芸豆",
+       "qty": 240.2,
        "unit": "g",
-       "buy": 12.5,
-       "whole": "买1个，本餐用12g，余48g 冷藏下次用"
+       "buy": 240.2,
+       "whole": null
       },
       {
-       "name": "中筋面粉",
-       "qty": 15.5,
+       "name": "白芸豆",
+       "qty": 221.8,
        "unit": "g",
-       "buy": 15.5,
-       "whole": null
-      }
-     ],
-     "pantry": [],
-     "pantry_missing": [],
-     "caveat": "",
-     "nutrition": {
-      "kcal_total": 207.4,
-      "protein_total": 31.1,
-      "fat_total": 3.4,
-      "carb_total": 12.8,
-      "fiber_total": 0.0,
-      "sodium_total": 67.0,
-      "sat_fat_total": 0.6
-     },
-     "edible_grams": 141.2,
-     "per100g": {
-      "kcal_total": 146.9,
-      "protein_total": 22.0,
-      "fat_total": 2.4,
-      "carb_total": 9.1,
-      "fiber_total": 0.0,
-      "sodium_total": 47.5,
-      "sat_fat_total": 0.4
-     },
-     "nutrition_known": true,
-     "steps": [
-      "中筋面粉 15.5g：按生重下锅煮熟，沥干备用",
-      "将鸡胸肉较厚的一端敲薄，使两端厚度均匀，约 1/2 英寸厚，这样能确保鸡肉受热均匀，然后将每块鸡胸肉对半切开，共 4 块。||在碗中搅打酪乳和酸黄瓜汁。||加入鸡肉拌匀裹上",
-      "盖上保鲜膜，冷藏至少 6 小时或过夜。||在浅碗中混合面粉、蒜粉、红椒粉、1/2 小匙盐和卡宴辣椒粉。||在另一个碗中打散鸡蛋。||在空气炸锅炸篮中铺上空气炸锅烘焙纸。||一次处理一块鸡胸肉，将鸡肉蘸入面粉混合物，抖去多余的面粉。然后蘸蛋液，再回到面粉中，用叉子背面按压裹匀使其附着。||抖去多余的面粉，移至准备好的空气炸锅炸篮中，在表面喷油。||按需分批空气炸，380°F 至金黄熟透，约 15 至 18 分钟，视厚度中途翻面，或直至插入鸡胸最厚处的即读温度计显示 165°F。||同时，在小碗中混合是拉差辣酱和蛋黄酱。||组装三明治时，将蛋黄酱涂在小圆面包顶部，将鸡肉放在底部面包上，接着放上酸黄瓜片，盖上顶部面包。"
-     ],
-     "serving_g": 141.0,
-     "recipe_id": "R988",
-     "portion_multiplier": 1.0
-    },
-    {
-     "role": "主菜",
-     "name": "红薯杂蔬煎",
-     "cook_min": 10,
-     "camera": false,
-     "kid_ok": false,
-     "ing": [
-      {
-       "name": "牛油果油",
-       "qty": 13.2,
-       "unit": "g",
-       "buy": 13.2,
+       "buy": 221.8,
        "whole": null
       },
       {
        "name": "洋葱",
-       "qty": 38.1,
+       "qty": 73.9,
        "unit": "g",
-       "buy": 38.1,
+       "buy": 73.9,
        "whole": null
       },
       {
-       "name": "四季豆",
-       "qty": 62.4,
+       "name": "橄榄油",
+       "qty": 9.2,
        "unit": "g",
-       "buy": 62.4,
-       "whole": null
-      },
-      {
-       "name": "蒜",
-       "qty": 4.2,
-       "unit": "g",
-       "buy": 4.2,
-       "whole": null
-      },
-      {
-       "name": "红薯",
-       "qty": 138.7,
-       "unit": "g",
-       "buy": 138.7,
-       "whole": null
-      },
-      {
-       "name": "黑羽衣甘蓝",
-       "qty": 554.7,
-       "unit": "g",
-       "buy": 554.7,
-       "whole": null
-      },
-      {
-       "name": "鸡蛋",
-       "qty": 138.7,
-       "unit": "g",
-       "buy": 138.7,
-       "whole": "买3个，本餐用139g，余41g 冷藏下次用"
-      },
-      {
-       "name": "牛油果",
-       "qty": 97.1,
-       "unit": "g",
-       "buy": 97.1,
+       "buy": 9.2,
        "whole": null
       }
      ],
-     "pantry": [],
-     "pantry_missing": [],
-     "caveat": "",
+     "pantry": [
+      "盐",
+      "大蒜"
+     ],
+     "pantry_missing": [
+      "孜然"
+     ],
+     "caveat": "牛肉末 185g 你买的是 Aldi Beef Mince 25% Fat 500g £3.19（11-05 买的那包），标签 286 kcal/100g（蛋白 17.7 脂肪 23.8）；本菜单按代表值 113 kcal/100g（蛋白 21.3 脂肪 2.5）→ 这餐真实约 +320 kcal、脂肪 +39g、蛋白 -7g",
      "nutrition": {
-      "kcal_total": 825.4,
-      "protein_total": 53.9,
-      "fat_total": 42.5,
-      "carb_total": 57.6,
-      "fiber_total": 24.1,
-      "sodium_total": 629.2,
-      "sat_fat_total": 0.0
+      "kcal_total": 680.1,
+      "protein_total": 67.4,
+      "fat_total": 16.3,
+      "carb_total": 72.0,
+      "fiber_total": 21.4,
+      "sodium_total": 1720.2,
+      "sat_fat_total": 3.3
      },
-     "edible_grams": 1047.1,
+     "edible_grams": 729.9,
      "per100g": {
-      "kcal_total": 78.8,
-      "protein_total": 5.1,
-      "fat_total": 4.1,
-      "carb_total": 5.5,
-      "fiber_total": 2.3,
-      "sodium_total": 60.1,
-      "sat_fat_total": 0.0
+      "kcal_total": 93.2,
+      "protein_total": 9.2,
+      "fat_total": 2.2,
+      "carb_total": 9.9,
+      "fiber_total": 2.9,
+      "sodium_total": 235.7,
+      "sat_fat_total": 0.5
      },
      "nutrition_known": true,
      "steps": [
-      "四季豆 62.4g：沥干冲洗，下锅翻热 2 分钟",
-      "在大号带盖煎锅中以中火加热 2 小匙牛油果油。加入洋葱、波布拉诺辣椒、大蒜和 ¼ 小匙海盐，烹煮并偶尔搅拌 3 至 5 分钟，或至变软。盛出暂置一旁。 || 在锅中加热剩余 2 小匙牛油果油。加入红薯和 ¼ 小匙海盐，烹煮并偶尔搅拌 8 至 10 分钟，或至红薯用叉子可轻松插入。将炒好的蔬菜放回锅中，拌入辣椒粉和羽衣甘蓝。 || 在杂蔬中挖出 4 个浅窝，打入鸡蛋。转中小火，盖上锅盖烹煮 3 至 5 分钟，或至鸡蛋刚凝固。用盐和胡椒调味。 || 铺上牛油果片，如使用则撒香菜装饰。搭配辣酱和青柠角挤汁上桌。",
-      "另起锅加少量油，放入红洋葱 38.1g 炒至断生，拌入主料。另起锅加少量油，放入青辣椒 62.4g 炒至断生，拌入主料。另起锅加少量油，放入黑羽衣甘蓝 554.7g 炒至断生，拌入主料。"
+      "橄榄油 9.2g：洗净切成适口大小，热锅少油炒 3 分钟",
+      "蒜9.2g爆香，洋葱73.9g切丁炒香",
+      "下牛肉末184.8g炒散3分钟",
+      "加鹰嘴豆240.2g+水150ml+孜然1g炖8分钟",
+      "最后下羽衣甘蓝221.8g煮2分钟，加盐。",
+      "另起锅加少量油，放入白芸豆 240.2g 炒至断生，拌入主料。"
      ],
-     "serving_g": 1047.0,
-     "recipe_id": "R770",
-     "portion_multiplier": 1.3867,
-     "peri": "练前碳水 · 58g｜练后蛋白 · 54g"
+     "serving_g": 742.9,
+     "recipe_id": "R310",
+     "portion_multiplier": 1.848,
+     "peri": "练前碳水 · 72g｜练后蛋白 · 67g"
     },
     {
      "role": "甜品",
@@ -260,31 +263,31 @@
       "zone": "冷冻",
       "items": [
        {
-        "name": "鸡胸肉",
-        "qty": 113.2,
+        "name": "牛肉末",
+        "qty": 184.8,
         "unit": "g",
         "hint": "拆半份分装冷冻，吃前一夜冷藏解冻"
        },
        {
+        "name": "白芸豆",
+        "qty": 462.0,
+        "unit": "g",
+        "hint": ""
+       },
+       {
         "name": "洋葱",
-        "qty": 38.1,
-        "unit": "g",
-        "hint": ""
-       },
-       {
-        "name": "四季豆",
-        "qty": 262.4,
-        "unit": "g",
-        "hint": ""
-       },
-       {
-        "name": "蒜",
-        "qty": 4.2,
+        "qty": 73.9,
         "unit": "g",
         "hint": ""
        },
        {
         "name": "甜椒",
+        "qty": 200.0,
+        "unit": "g",
+        "hint": ""
+       },
+       {
+        "name": "四季豆",
         "qty": 200.0,
         "unit": "g",
         "hint": ""
@@ -295,8 +298,14 @@
       "zone": "冷藏",
       "items": [
        {
+        "name": "希腊酸奶",
+        "qty": 200.0,
+        "unit": "g",
+        "hint": ""
+       },
+       {
         "name": "鸡蛋",
-        "qty": 317.9,
+        "qty": 166.7,
         "unit": "g",
         "hint": ""
        }
@@ -306,32 +315,32 @@
       "zone": "室温",
       "items": [
        {
-        "name": "中筋面粉",
-        "qty": 15.5,
+        "name": "提子",
+        "qty": 100.0,
         "unit": "g",
         "hint": ""
        },
        {
-        "name": "牛油果油",
-        "qty": 13.2,
+        "name": "燕麦",
+        "qty": 40.0,
         "unit": "g",
         "hint": ""
        },
        {
-        "name": "红薯",
-        "qty": 138.7,
+        "name": "肉桂粉",
+        "qty": 8.0,
         "unit": "g",
         "hint": ""
        },
        {
-        "name": "黑羽衣甘蓝",
-        "qty": 554.7,
+        "name": "杏仁",
+        "qty": 10.0,
         "unit": "g",
         "hint": ""
        },
        {
-        "name": "牛油果",
-        "qty": 97.1,
+        "name": "橄榄油",
+        "qty": 9.2,
         "unit": "g",
         "hint": ""
        },
@@ -350,7 +359,10 @@
       ]
      }
     ],
-    "pantry": [],
+    "pantry": [
+     "盐",
+     "大蒜"
+    ],
     "missing_pantry": []
    },
    "take_order": [
@@ -361,33 +373,33 @@
        "zone": "室温",
        "items": [
         {
-         "name": "中筋面粉",
+         "name": "提子",
          "hint": "",
-         "qty": 15.5,
+         "qty": 100.0,
          "unit": "g"
         },
         {
-         "name": "牛油果油",
+         "name": "燕麦",
          "hint": "",
-         "qty": 13.2,
+         "qty": 40.0,
          "unit": "g"
         },
         {
-         "name": "红薯",
+         "name": "肉桂粉",
          "hint": "",
-         "qty": 138.7,
+         "qty": 8.0,
          "unit": "g"
         },
         {
-         "name": "黑羽衣甘蓝",
+         "name": "杏仁",
          "hint": "",
-         "qty": 554.7,
+         "qty": 10.0,
          "unit": "g"
         },
         {
-         "name": "牛油果",
+         "name": "橄榄油",
          "hint": "",
-         "qty": 97.1,
+         "qty": 9.2,
          "unit": "g"
         },
         {
@@ -408,11 +420,17 @@
        "zone": "冷藏",
        "items": [
         {
+         "name": "希腊酸奶",
+         "hint": "",
+         "qty": 200.0,
+         "unit": "g"
+        },
+        {
          "name": "鸡蛋",
          "hint": "",
-         "qty": 5.3,
+         "qty": 2.8,
          "unit": "个",
-         "note": "318g"
+         "note": "167g"
         }
        ]
       },
@@ -420,31 +438,31 @@
        "zone": "冷冻",
        "items": [
         {
-         "name": "鸡胸肉",
+         "name": "牛肉末",
          "hint": "拆半份分装冷冻，吃前一夜冷藏解冻",
-         "qty": 113.2,
+         "qty": 184.8,
+         "unit": "g"
+        },
+        {
+         "name": "白芸豆",
+         "hint": "",
+         "qty": 462.0,
          "unit": "g"
         },
         {
          "name": "洋葱",
          "hint": "",
-         "qty": 38.1,
-         "unit": "g"
-        },
-        {
-         "name": "四季豆",
-         "hint": "",
-         "qty": 262.4,
-         "unit": "g"
-        },
-        {
-         "name": "蒜",
-         "hint": "",
-         "qty": 4.2,
+         "qty": 73.9,
          "unit": "g"
         },
         {
          "name": "甜椒",
+         "hint": "",
+         "qty": 200.0,
+         "unit": "g"
+        },
+        {
+         "name": "四季豆",
          "hint": "",
          "qty": 200.0,
          "unit": "g"
@@ -462,209 +480,189 @@
    "weekday": "周二",
    "iso_date": "2026-12-08",
    "theme": "力量日",
-   "active_min": 25,
-   "total_min": 40,
+   "active_min": 36,
+   "total_min": 51,
    "dishes": [
     {
      "role": "简餐",
-     "name": "藜麦牛奶蛋莓碗",
-     "cook_min": 8,
-     "camera": false,
-     "kid_ok": false,
-     "ing": [
-      {
-       "name": "藜麦",
-       "qty": 105.6,
-       "unit": "g",
-       "buy": 105.6,
-       "whole": null
-      },
-      {
-       "name": "半脱脂奶",
-       "qty": 156.0,
-       "unit": "g",
-       "buy": 156.0,
-       "whole": null
-      },
-      {
-       "name": "鸡蛋",
-       "qty": 84.0,
-       "unit": "g",
-       "buy": 84.0,
-       "whole": "买2个，本餐用84g，余36g 冷藏下次用"
-      },
-      {
-       "name": "蓝莓",
-       "qty": 120.0,
-       "unit": "g",
-       "buy": 120.0,
-       "whole": null
-      },
-      {
-       "name": "杏仁",
-       "qty": 9.6,
-       "unit": "g",
-       "buy": 9.6,
-       "whole": null
-      }
-     ],
-     "pantry": [
-      "盐"
-     ],
-     "pantry_missing": [],
-     "caveat": "",
-     "nutrition": {
-      "kcal_total": 685.2,
-      "protein_total": 30.6,
-      "fat_total": 22.7,
-      "carb_total": 91.0,
-      "fiber_total": 15.6,
-      "sodium_total": 322.6,
-      "sat_fat_total": 1.8
-     },
-     "edible_grams": 475.2,
-     "per100g": {
-      "kcal_total": 144.2,
-      "protein_total": 6.4,
-      "fat_total": 4.8,
-      "carb_total": 19.1,
-      "fiber_total": 3.3,
-      "sodium_total": 67.9,
-      "sat_fat_total": 0.4
-     },
-     "nutrition_known": true,
-     "steps": [
-      "蓝莓 120g：洗净切成适口大小，热锅少油炒 3 分钟",
-      "熟藜麦105.6g微波高火1分钟",
-      "鸡蛋84g水煮切半",
-      "半脱脂奶156g倒碗，加熟藜麦、草莓120g、杏仁9.6g，撒盐0.3g。"
-     ],
-     "serving_g": 475.2,
-     "recipe_id": "R006",
-     "portion_multiplier": 1.2,
-     "peri": "练前碳水 · 91g"
-    },
-    {
-     "role": "主菜",
-     "name": "帕玛森鸡肉卷配番茄",
+     "name": "高蛋白煎蛋卷配西洋菜",
      "cook_min": 15,
      "camera": false,
      "kid_ok": false,
      "ing": [
       {
-       "name": "鸡胸肉",
-       "qty": 178.4,
-       "unit": "g",
-       "buy": 178.4,
-       "whole": null
-      },
-      {
-       "name": "番茄罐头",
-       "qty": 5.4,
-       "unit": "g",
-       "buy": 5.4,
-       "whole": null
-      },
-      {
-       "name": "马苏里拉",
-       "qty": 21.4,
-       "unit": "g",
-       "buy": 21.4,
-       "whole": null
-      },
-      {
        "name": "鸡蛋",
-       "qty": 39.2,
+       "qty": 274.8,
        "unit": "g",
-       "buy": 39.2,
-       "whole": "买1个，本餐用39g，余21g 冷藏下次用"
+       "buy": 274.8,
+       "whole": "买5个，本餐用275g，余25g 冷藏下次用"
       },
       {
        "name": "西兰花",
-       "qty": 445.9,
+       "qty": 4.8,
        "unit": "g",
-       "buy": 445.9,
+       "buy": 4.8,
        "whole": null
       },
       {
-       "name": "希腊酸奶",
-       "qty": 64.2,
+       "name": "甜椒",
+       "qty": 4.8,
        "unit": "g",
-       "buy": 64.2,
+       "buy": 4.8,
+       "whole": null
+      },
+      {
+       "name": "西兰花",
+       "qty": 290.4,
+       "unit": "g",
+       "buy": 290.4,
+       "whole": null
+      },
+      {
+       "name": "蛋白",
+       "qty": 36.0,
+       "unit": "g",
+       "buy": 36.0,
        "whole": null
       }
      ],
-     "pantry": [],
+     "pantry": [
+      "橄榄油",
+      "红洋葱"
+     ],
      "pantry_missing": [
-      "中筋面粉",
-      "泡打粉",
       "食盐",
-      "芝麻"
+      "切达奶酪"
      ],
      "caveat": "",
      "nutrition": {
-      "kcal_total": 628.7,
-      "protein_total": 76.9,
-      "fat_total": 14.3,
-      "carb_total": 50.3,
-      "fiber_total": 0.2,
-      "sodium_total": 526.5,
-      "sat_fat_total": 3.2
-     },
-     "edible_grams": 754.5,
-     "per100g": {
-      "kcal_total": 83.3,
-      "protein_total": 10.2,
-      "fat_total": 1.9,
-      "carb_total": 6.7,
+      "kcal_total": 572.4,
+      "protein_total": 53.4,
+      "fat_total": 31.4,
+      "carb_total": 19.2,
       "fiber_total": 0.0,
-      "sodium_total": 69.8,
+      "sodium_total": 594.5,
+      "sat_fat_total": 2.6
+     },
+     "edible_grams": 610.8,
+     "per100g": {
+      "kcal_total": 93.7,
+      "protein_total": 8.7,
+      "fat_total": 5.1,
+      "carb_total": 3.1,
+      "fiber_total": 0.0,
+      "sodium_total": 97.3,
       "sat_fat_total": 0.4
      },
      "nutrition_known": true,
      "steps": [
-      "番茄罐头 5.4g：洗净切成适口大小，热锅少油炒 3 分钟",
-      "西兰花 445.9g：洗净切成适口大小，热锅少油炒 3 分钟",
-      "中碗中混合中筋面粉18g、泡打粉和盐搅匀，加希腊酸奶64.2g用叉子拌成碎屑状，取出揉约20下至光滑",
-      "烤箱预热至425°F（约220°C），烤盘铺硅胶垫",
-      "面团分4个球，擀成7英寸（18cm）薄圆片",
-      "圆片中央抹番茄5.4g，铺鸡胸肉178.4g熟片，再抹番茄5.4g、撒马苏里拉21.4g",
-      "将面团右侧折盖，再折左侧",
-      "表面刷鸡蛋39.2g蛋液，撒芝麻1g",
-      "烤约20分钟至金黄",
-      "花椰菜445.9g焯水4分钟，配卷上桌。"
+      "碗中用叉子打散鸡蛋274.8g和蛋白36g，加入西洋菜4.8g碎、甜椒4.8g丁、红洋葱2g末，用盐和黑胡椒调味拌匀",
+      "西兰花290.4g焯水3分钟备用",
+      "中低火加热9-10英寸不粘锅，喷橄榄油2g，倒入蛋液静置",
+      "用硅胶刮刀将已凝固边缘掀起，让未熟蛋液流到锅边",
+      "蛋液凝固后中央铺切达奶酪9g，静置几秒后对折，配西兰花上桌。"
      ],
-     "serving_g": 788.4,
-     "recipe_id": "R558",
-     "portion_multiplier": 1.7837,
-     "peri": "练后蛋白 · 77g"
+     "serving_g": 626.4,
+     "recipe_id": "R543",
+     "portion_multiplier": 1.2
     },
     {
-     "role": "甜品",
-     "name": "甜品·希腊酸奶+蓝莓+杏仁",
-     "cook_min": 2,
+     "role": "主菜",
+     "name": "鸡肉丸配柠檬罗勒青酱白豆泥",
+     "cook_min": 20,
      "camera": false,
      "kid_ok": false,
      "ing": [
       {
-       "name": "希腊酸奶",
-       "qty": 163.0,
+       "name": "鹰嘴豆罐头",
+       "qty": 127.9,
        "unit": "g",
-       "buy": 163.0,
+       "buy": 127.9,
        "whole": null
       },
       {
-       "name": "蓝莓",
-       "qty": 87.0,
+       "name": "鸡胸肉",
+       "qty": 136.7,
        "unit": "g",
-       "buy": 87.0,
+       "buy": 136.7,
+       "whole": null
+      },
+      {
+       "name": "蒜",
+       "qty": 1.8,
+       "unit": "g",
+       "buy": 1.8,
+       "whole": null
+      },
+      {
+       "name": "帕玛森干酪",
+       "qty": 15.1,
+       "unit": "g",
+       "buy": 15.1,
+       "whole": null
+      },
+      {
+       "name": "柠檬",
+       "qty": 18.1,
+       "unit": "g",
+       "buy": 18.1,
+       "whole": "买1个，本餐用18g，余82g 冷藏下次用"
+      }
+     ],
+     "pantry": [],
+     "pantry_missing": [],
+     "caveat": "",
+     "nutrition": {
+      "kcal_total": 701.2,
+      "protein_total": 66.6,
+      "fat_total": 12.5,
+      "carb_total": 79.9,
+      "fiber_total": 15.1,
+      "sodium_total": 309.7,
+      "sat_fat_total": 5.1
+     },
+     "edible_grams": 299.6,
+     "per100g": {
+      "kcal_total": 234.0,
+      "protein_total": 22.2,
+      "fat_total": 4.2,
+      "carb_total": 26.7,
+      "fiber_total": 5.0,
+      "sodium_total": 103.4,
+      "sat_fat_total": 1.7
+     },
+     "nutrition_known": true,
+     "steps": [
+      "鹰嘴豆罐头 127.9g：沥干冲洗，下锅翻热 2 分钟",
+      "鸡胸肉 136.7g：切块，平底锅少油中火煎 4 分钟至熟",
+      "在中碗中用叉子背将 ⅓ 杯沥干的豆压成泥。其余留用。 || 将鸡肉馅、洋葱粉和盐加入压碎的豆碗中，拌匀。 || 在高速料理机中搅打罗勒、大蒜、帕玛森干酪、柠檬皮屑和汁。 || 取两大匙青酱加入鸡肉馅中拌匀。将鸡肉整形成 12 个丸子，每个约 3 大匙。 || 将剩余豆加入料理机，搅打至非常顺滑",
+      "如有需要，按大匙分次加入留用的豆液。 || 给有高边的煎锅喷油。用中低火烹煮肉丸至熟透，约 10 分钟，使每面金黄。取出锅，暂置一旁。用湿纸巾将锅擦净。 || 转小火，将留用的白豆青酱放入同一锅中，加入 ¼ 杯豆液*，搅拌，如有需要加几大匙水。加入肉丸，小火慢煮至酱汁增稠，约 2 至 3 分钟。",
+      "另起锅加少量油，放入罐装低钠白芸豆 127.9g 炒至断生，拌入主料。"
+     ],
+     "serving_g": 299.8,
+     "recipe_id": "R1231",
+     "portion_multiplier": 1.2041,
+     "peri": "练前碳水 · 80g｜练后蛋白 · 67g"
+    },
+    {
+     "role": "甜品",
+     "name": "苹果杏仁",
+     "cook_min": 1,
+     "camera": false,
+     "kid_ok": false,
+     "ing": [
+      {
+       "name": "蓝莓",
+       "qty": 186.5,
+       "unit": "g",
+       "buy": 186.5,
        "whole": null
       },
       {
        "name": "杏仁",
-       "qty": 10.9,
+       "qty": 18.7,
        "unit": "g",
-       "buy": 10.9,
+       "buy": 18.7,
        "whole": null
       }
      ],
@@ -672,33 +670,33 @@
      "pantry_missing": [],
      "caveat": "",
      "nutrition": {
-      "kcal_total": 221.0,
-      "protein_total": 12.7,
-      "fat_total": 5.5,
-      "carb_total": 30.0,
-      "fiber_total": 2.9,
-      "sodium_total": 126.1,
-      "sat_fat_total": 0.2
+      "kcal_total": 226.8,
+      "protein_total": 5.6,
+      "fat_total": 9.1,
+      "carb_total": 31.5,
+      "fiber_total": 6.0,
+      "sodium_total": 4.1,
+      "sat_fat_total": 0.0
      },
-     "edible_grams": 260.9,
+     "edible_grams": 205.2,
      "per100g": {
-      "kcal_total": 84.7,
-      "protein_total": 4.9,
-      "fat_total": 2.1,
-      "carb_total": 11.5,
-      "fiber_total": 1.1,
-      "sodium_total": 48.3,
-      "sat_fat_total": 0.1
+      "kcal_total": 110.5,
+      "protein_total": 2.7,
+      "fat_total": 4.4,
+      "carb_total": 15.4,
+      "fiber_total": 2.9,
+      "sodium_total": 2.0,
+      "sat_fat_total": 0.0
      },
      "nutrition_known": true,
      "steps": [
-      "希腊酸奶 163g 盛入碗中，用勺背压平",
-      "蓝莓 87g：清水冲洗沥干，铺在表面",
-      "杏仁 10.9g：略压碎，撒在最上层。"
+      "蓝莓 186.5g：洗净切成适口大小，热锅少油炒 3 分钟",
+      "苹果186.5g洗净带皮直接吃",
+      "杏仁18.7g抓一把。"
      ],
-     "serving_g": 260.9,
-     "recipe_id": "R9483",
-     "portion_multiplier": 1.087
+     "serving_g": 205.2,
+     "recipe_id": "R019",
+     "portion_multiplier": 1.5544
     }
    ],
    "prep": {
@@ -707,20 +705,38 @@
       "zone": "冷冻",
       "items": [
        {
-        "name": "蓝莓",
-        "qty": 207.0,
+        "name": "西兰花",
+        "qty": 295.2,
+        "unit": "g",
+        "hint": ""
+       },
+       {
+        "name": "甜椒",
+        "qty": 4.8,
         "unit": "g",
         "hint": ""
        },
        {
         "name": "鸡胸肉",
-        "qty": 178.4,
+        "qty": 136.7,
         "unit": "g",
         "hint": "拆半份分装冷冻，吃前一夜冷藏解冻"
        },
        {
-        "name": "西兰花",
-        "qty": 445.9,
+        "name": "蒜",
+        "qty": 1.8,
+        "unit": "g",
+        "hint": ""
+       },
+       {
+        "name": "帕玛森干酪",
+        "qty": 15.1,
+        "unit": "g",
+        "hint": ""
+       },
+       {
+        "name": "蓝莓",
+        "qty": 186.5,
         "unit": "g",
         "hint": ""
        }
@@ -730,26 +746,8 @@
       "zone": "冷藏",
       "items": [
        {
-        "name": "半脱脂奶",
-        "qty": 156.0,
-        "unit": "g",
-        "hint": ""
-       },
-       {
         "name": "鸡蛋",
-        "qty": 123.2,
-        "unit": "g",
-        "hint": ""
-       },
-       {
-        "name": "马苏里拉",
-        "qty": 21.4,
-        "unit": "g",
-        "hint": ""
-       },
-       {
-        "name": "希腊酸奶",
-        "qty": 227.2,
+        "qty": 274.8,
         "unit": "g",
         "hint": ""
        }
@@ -759,20 +757,26 @@
       "zone": "室温",
       "items": [
        {
-        "name": "藜麦",
-        "qty": 105.6,
+        "name": "蛋白",
+        "qty": 36.0,
+        "unit": "g",
+        "hint": ""
+       },
+       {
+        "name": "鹰嘴豆罐头",
+        "qty": 127.9,
+        "unit": "g",
+        "hint": ""
+       },
+       {
+        "name": "柠檬",
+        "qty": 18.1,
         "unit": "g",
         "hint": ""
        },
        {
         "name": "杏仁",
-        "qty": 20.5,
-        "unit": "g",
-        "hint": ""
-       },
-       {
-        "name": "番茄罐头",
-        "qty": 5.4,
+        "qty": 18.7,
         "unit": "g",
         "hint": ""
        }
@@ -780,9 +784,12 @@
      }
     ],
     "pantry": [
-     "盐"
+     "橄榄油",
+     "红洋葱"
     ],
-    "missing_pantry": []
+    "missing_pantry": [
+     "红洋葱"
+    ]
    },
    "take_order": [
     {
@@ -792,21 +799,27 @@
        "zone": "室温",
        "items": [
         {
-         "name": "藜麦",
+         "name": "蛋白",
          "hint": "",
-         "qty": 105.6,
+         "qty": 36.0,
+         "unit": "g"
+        },
+        {
+         "name": "鹰嘴豆罐头",
+         "hint": "",
+         "qty": 127.9,
+         "unit": "g"
+        },
+        {
+         "name": "柠檬",
+         "hint": "",
+         "qty": 18.1,
          "unit": "g"
         },
         {
          "name": "杏仁",
          "hint": "",
-         "qty": 20.5,
-         "unit": "g"
-        },
-        {
-         "name": "番茄罐头",
-         "hint": "",
-         "qty": 5.4,
+         "qty": 18.7,
          "unit": "g"
         }
        ]
@@ -815,29 +828,11 @@
        "zone": "冷藏",
        "items": [
         {
-         "name": "半脱脂奶",
-         "hint": "",
-         "qty": 156.0,
-         "unit": "g"
-        },
-        {
          "name": "鸡蛋",
          "hint": "",
-         "qty": 2.1,
+         "qty": 4.6,
          "unit": "个",
-         "note": "123g"
-        },
-        {
-         "name": "马苏里拉",
-         "hint": "",
-         "qty": 21.4,
-         "unit": "g"
-        },
-        {
-         "name": "希腊酸奶",
-         "hint": "",
-         "qty": 227.2,
-         "unit": "g"
+         "note": "275g"
         }
        ]
       },
@@ -845,21 +840,39 @@
        "zone": "冷冻",
        "items": [
         {
-         "name": "蓝莓",
+         "name": "西兰花",
          "hint": "",
-         "qty": 207.0,
+         "qty": 295.2,
+         "unit": "g"
+        },
+        {
+         "name": "甜椒",
+         "hint": "",
+         "qty": 4.8,
          "unit": "g"
         },
         {
          "name": "鸡胸肉",
          "hint": "拆半份分装冷冻，吃前一夜冷藏解冻",
-         "qty": 178.4,
+         "qty": 136.7,
          "unit": "g"
         },
         {
-         "name": "西兰花",
+         "name": "蒜",
          "hint": "",
-         "qty": 445.9,
+         "qty": 1.8,
+         "unit": "g"
+        },
+        {
+         "name": "帕玛森干酪",
+         "hint": "",
+         "qty": 15.1,
+         "unit": "g"
+        },
+        {
+         "name": "蓝莓",
+         "hint": "",
+         "qty": 186.5,
          "unit": "g"
         }
        ]
@@ -875,8 +888,8 @@
    "weekday": "周三",
    "iso_date": "2026-12-09",
    "theme": "休息日",
-   "active_min": 23,
-   "total_min": 38,
+   "active_min": 30,
+   "total_min": 45,
    "dishes": [
     {
      "role": "简餐",
@@ -965,76 +978,104 @@
     },
     {
      "role": "主菜",
-     "name": "玉米鸡蛋羽衣甘蓝碗",
-     "cook_min": 8,
+     "name": "托斯卡纳白芸豆配虾、菠菜和菲达奶酪配红洋葱、羽衣甘蓝",
+     "cook_min": 15,
      "camera": false,
      "kid_ok": false,
      "ing": [
       {
-       "name": "白芸豆",
-       "qty": 255.7,
-       "unit": "g",
-       "buy": 255.7,
-       "whole": null
-      },
-      {
-       "name": "鸡蛋",
-       "qty": 204.6,
-       "unit": "g",
-       "buy": 204.6,
-       "whole": "买4个，本餐用205g，余35g 冷藏下次用"
-      },
-      {
-       "name": "白芸豆",
-       "qty": 204.6,
-       "unit": "g",
-       "buy": 204.6,
-       "whole": null
-      },
-      {
        "name": "橄榄油",
-       "qty": 6.8,
+       "qty": 2.6,
        "unit": "g",
-       "buy": 6.8,
+       "buy": 2.6,
+       "whole": null
+      },
+      {
+       "name": "大虾",
+       "qty": 134.3,
+       "unit": "g",
+       "buy": 134.3,
+       "whole": null
+      },
+      {
+       "name": "洋葱",
+       "qty": 32.6,
+       "unit": "g",
+       "buy": 32.6,
+       "whole": null
+      },
+      {
+       "name": "蒜",
+       "qty": 3.6,
+       "unit": "g",
+       "buy": 3.6,
+       "whole": null
+      },
+      {
+       "name": "黑醋",
+       "qty": 8.5,
+       "unit": "g",
+       "buy": 8.5,
+       "whole": null
+      },
+      {
+       "name": "鹰嘴豆罐头",
+       "qty": 126.0,
+       "unit": "g",
+       "buy": 126.0,
+       "whole": null
+      },
+      {
+       "name": "白芸豆",
+       "qty": 44.5,
+       "unit": "g",
+       "buy": 44.5,
+       "whole": null
+      },
+      {
+       "name": "菲达奶酪",
+       "qty": 12.5,
+       "unit": "g",
+       "buy": 12.5,
        "whole": null
       }
      ],
-     "pantry": [
-      "盐"
+     "pantry": [],
+     "pantry_missing": [
+      "低钠鸡高汤"
      ],
-     "pantry_missing": [],
      "caveat": "",
      "nutrition": {
-      "kcal_total": 698.5,
-      "protein_total": 52.9,
-      "fat_total": 26.3,
-      "carb_total": 64.3,
-      "fiber_total": 20.2,
-      "sodium_total": 1547.5,
-      "sat_fat_total": 1.2
+      "kcal_total": 687.2,
+      "protein_total": 59.1,
+      "fat_total": 11.8,
+      "carb_total": 87.0,
+      "fiber_total": 17.1,
+      "sodium_total": 473.5,
+      "sat_fat_total": 2.4
      },
-     "edible_grams": 671.7,
+     "edible_grams": 364.6,
      "per100g": {
-      "kcal_total": 104.0,
-      "protein_total": 7.9,
-      "fat_total": 3.9,
-      "carb_total": 9.6,
-      "fiber_total": 3.0,
-      "sodium_total": 230.4,
-      "sat_fat_total": 0.2
+      "kcal_total": 188.5,
+      "protein_total": 16.2,
+      "fat_total": 3.2,
+      "carb_total": 23.9,
+      "fiber_total": 4.7,
+      "sodium_total": 129.9,
+      "sat_fat_total": 0.7
      },
      "nutrition_known": true,
      "steps": [
-      "白芸豆 255.7g：沥干冲洗，下锅翻热 2 分钟",
-      "白芸豆 204.6g：沥干冲洗，下锅翻热 2 分钟",
-      "玉米粒255.7g沥干，橄榄油2g翻炒3分钟",
-      "鸡蛋204.6g打散倒入炒成蛋块",
-      "羽衣甘蓝204.6g下锅炒软1分钟",
-      "余油加盐0.4g拌匀装碗。"
+      "橄榄油 2.6g：洗净切成适口大小，热锅少油炒 3 分钟",
+      "鹰嘴豆罐头 126g：沥干冲洗，下锅翻热 2 分钟",
+      "大号不粘锅中以中高火加热1小匙油，加少许盐烹煮大虾134.3g至刚变不透明约2至3分钟，移至盘中",
+      "在同一锅中以中高火加热剩余的油，加入红洋葱32.6g、大蒜3.6g和鼠尾草，烹煮4分钟偶尔搅拌至金黄",
+      "拌入黑醋8.5g烹煮30秒，加入低钠鸡高汤30g煮至沸腾烹煮2分钟，拌入罐装白芸豆126g和羽衣甘蓝44.5g烹煮至羽衣甘蓝变软约2至3分钟",
+      "离火拌入虾，铺上菲达奶酪12.5g分装到4个碗中。"
      ],
-     "serving_g": 671.6,
-     "recipe_id": "R109",
-     "portion_multiplier": 1.7046
+     "serving_g": 400.0,
+     "recipe_id": "R1433",
+     "portion_multiplier": 1.1868
     }
    ],
    "prep": {
@@ -1061,8 +1102,26 @@
         "hint": ""
        },
        {
+        "name": "大虾",
+        "qty": 134.3,
+        "unit": "g",
+        "hint": "拆半份分装冷冻，吃前一夜冷藏解冻"
+       },
+       {
+        "name": "洋葱",
+        "qty": 32.6,
+        "unit": "g",
+        "hint": ""
+       },
+       {
+        "name": "蒜",
+        "qty": 3.6,
+        "unit": "g",
+        "hint": ""
+       },
+       {
         "name": "白芸豆",
-        "qty": 460.3,
+        "qty": 44.5,
         "unit": "g",
         "hint": ""
        }
@@ -1073,7 +1132,7 @@
       "items": [
        {
         "name": "鸡蛋",
-        "qty": 548.2,
+        "qty": 343.6,
         "unit": "g",
         "hint": ""
        }
@@ -1090,7 +1149,25 @@
        },
        {
         "name": "橄榄油",
-        "qty": 6.8,
+        "qty": 2.6,
+        "unit": "g",
+        "hint": ""
+       },
+       {
+        "name": "黑醋",
+        "qty": 8.5,
+        "unit": "g",
+        "hint": ""
+       },
+       {
+        "name": "鹰嘴豆罐头",
+        "qty": 126.0,
+        "unit": "g",
+        "hint": ""
+       },
+       {
+        "name": "菲达奶酪",
+        "qty": 12.5,
         "unit": "g",
         "hint": ""
        }
@@ -1100,8 +1177,7 @@
     "pantry": [
      "橄榄油",
      "洋葱",
-     "黑胡椒",
-     "盐"
+     "黑胡椒"
     ],
     "missing_pantry": []
    },
@@ -1121,7 +1197,25 @@
         {
          "name": "橄榄油",
          "hint": "",
-         "qty": 6.8,
+         "qty": 2.6,
+         "unit": "g"
+        },
+        {
+         "name": "黑醋",
+         "hint": "",
+         "qty": 8.5,
+         "unit": "g"
+        },
+        {
+         "name": "鹰嘴豆罐头",
+         "hint": "",
+         "qty": 126.0,
+         "unit": "g"
+        },
+        {
+         "name": "菲达奶酪",
+         "hint": "",
+         "qty": 12.5,
          "unit": "g"
         }
        ]
@@ -1132,9 +1226,9 @@
         {
          "name": "鸡蛋",
          "hint": "",
-         "qty": 9.1,
+         "qty": 5.7,
          "unit": "个",
-         "note": "548g"
+         "note": "344g"
         }
        ]
       },
@@ -1160,9 +1254,27 @@
          "unit": "g"
         },
         {
+         "name": "大虾",
+         "hint": "拆半份分装冷冻，吃前一夜冷藏解冻",
+         "qty": 134.3,
+         "unit": "g"
+        },
+        {
+         "name": "洋葱",
+         "hint": "",
+         "qty": 32.6,
+         "unit": "g"
+        },
+        {
+         "name": "蒜",
+         "hint": "",
+         "qty": 3.6,
+         "unit": "g"
+        },
+        {
          "name": "白芸豆",
          "hint": "",
-         "qty": 460.3,
+         "qty": 44.5,
          "unit": "g"
         }
        ]
@@ -1178,49 +1290,49 @@
    "weekday": "周四",
    "iso_date": "2026-12-10",
    "theme": "力量日",
-   "active_min": 55,
-   "total_min": 70,
+   "active_min": 28,
+   "total_min": 43,
    "dishes": [
     {
      "role": "简餐",
-     "name": "藜麦牧场鸡蛋碗",
-     "cook_min": 30,
+     "name": "酸奶碗·希腊酸奶+火龙果+燕麦+肉桂粉+椰蓉",
+     "cook_min": 3,
      "camera": false,
      "kid_ok": false,
      "ing": [
       {
-       "name": "藜麦",
-       "qty": 55.4,
+       "name": "希腊酸奶",
+       "qty": 200.0,
        "unit": "g",
-       "buy": 55.4,
+       "buy": 200.0,
        "whole": null
       },
       {
-       "name": "牛油果",
-       "qty": 42.6,
+       "name": "火龙果",
+       "qty": 100.0,
        "unit": "g",
-       "buy": 42.6,
+       "buy": 100.0,
        "whole": null
       },
       {
-       "name": "青柠",
-       "qty": 21.0,
+       "name": "燕麦",
+       "qty": 40.0,
        "unit": "g",
-       "buy": 21.0,
+       "buy": 40.0,
        "whole": null
       },
       {
-       "name": "鸡蛋",
-       "qty": 15.0,
+       "name": "肉桂粉",
+       "qty": 8.0,
        "unit": "g",
-       "buy": 15.0,
-       "whole": "买1个，本餐用15g，余45g 冷藏下次用"
+       "buy": 8.0,
+       "whole": null
       },
       {
-       "name": "酸奶油",
-       "qty": 17.0,
+       "name": "椰蓉",
+       "qty": 10.0,
        "unit": "g",
-       "buy": 17.0,
+       "buy": 10.0,
        "whole": null
       }
      ],
@@ -1228,170 +1340,131 @@
      "pantry_missing": [],
      "caveat": "",
      "nutrition": {
-      "kcal_total": 330.1,
-      "protein_total": 9.1,
-      "fat_total": 15.4,
-      "carb_total": 38.9,
-      "fiber_total": 7.8,
-      "sodium_total": 30.0,
-      "sat_fat_total": 2.2
+      "kcal_total": 412.8,
+      "protein_total": 17.9,
+      "fat_total": 7.0,
+      "carb_total": 69.5,
+      "fiber_total": 9.6,
+      "sodium_total": 160.0,
+      "sat_fat_total": 0.3
      },
-     "edible_grams": 151.0,
+     "edible_grams": 358.0,
      "per100g": {
-      "kcal_total": 218.6,
-      "protein_total": 6.0,
-      "fat_total": 10.2,
-      "carb_total": 25.8,
-      "fiber_total": 5.2,
-      "sodium_total": 19.9,
-      "sat_fat_total": 1.5
+      "kcal_total": 115.3,
+      "protein_total": 5.0,
+      "fat_total": 2.0,
+      "carb_total": 19.4,
+      "fiber_total": 2.7,
+      "sodium_total": 44.7,
+      "sat_fat_total": 0.1
      },
      "nutrition_known": true,
      "steps": [
-      "将藜麦和黑豆并排舀入 4 个碗中。铺上牛油果，用盐调味，并在所有食材上挤上青柠汁。 || 用中低火加热一个大煎锅，喷油，按个人喜好煎鸡蛋。 || 在每个碗上放一个鸡蛋、青莎莎酱、新鲜白奶酪，淋上酸奶油。最后撒上香菜。"
+      "希腊酸奶 200g 倒入碗中，用勺背压平",
+      "燕麦 40g 拌入碗中",
+      "火龙果 100g：去皮切块，铺在表面",
+      "肉桂粉 8g 撒在表面",
+      "椰蓉 10g：直接撒用，撒在最上层。"
      ],
-     "serving_g": 151.2,
-     "recipe_id": "R1011",
-     "portion_multiplier": 1.2
+     "serving_g": 358.0,
+     "recipe_id": "R9020",
+     "portion_multiplier": 1.0,
+     "peri": "练前碳水 · 70g"
     },
     {
      "role": "主菜",
-     "name": "填料酥皮火鸡锅派",
+     "name": "帕玛森鸡肉卷配番茄",
      "cook_min": 15,
      "camera": false,
      "kid_ok": false,
      "ing": [
       {
-       "name": "火鸡胸脯肉",
-       "qty": 280.2,
+       "name": "鸡胸肉",
+       "qty": 176.5,
        "unit": "g",
-       "buy": 280.2,
+       "buy": 176.5,
        "whole": null
       },
       {
-       "name": "橄榄油",
-       "qty": 3.2,
+       "name": "番茄罐头",
+       "qty": 5.3,
        "unit": "g",
-       "buy": 3.2,
+       "buy": 5.3,
        "whole": null
       },
       {
-       "name": "洋葱",
-       "qty": 14.8,
+       "name": "马苏里拉",
+       "qty": 21.2,
        "unit": "g",
-       "buy": 14.8,
-       "whole": null
-      },
-      {
-       "name": "欧芹",
-       "qty": 3.8,
-       "unit": "g",
-       "buy": 3.8,
-       "whole": null
-      },
-      {
-       "name": "四季豆",
-       "qty": 222.6,
-       "unit": "g",
-       "buy": 222.6,
-       "whole": null
-      },
-      {
-       "name": "四季豆",
-       "qty": 55.8,
-       "unit": "g",
-       "buy": 55.8,
-       "whole": null
-      },
-      {
-       "name": "玉米淀粉",
-       "qty": 7.9,
-       "unit": "g",
-       "buy": 7.9,
-       "whole": null
-      },
-      {
-       "name": "法式面包",
-       "qty": 70.0,
-       "unit": "g",
-       "buy": 70.0,
-       "whole": null
-      },
-      {
-       "name": "黄油",
-       "qty": 3.6,
-       "unit": "g",
-       "buy": 3.6,
-       "whole": null
-      },
-      {
-       "name": "洋葱",
-       "qty": 27.3,
-       "unit": "g",
-       "buy": 27.3,
-       "whole": null
-      },
-      {
-       "name": "四季豆",
-       "qty": 148.4,
-       "unit": "g",
-       "buy": 148.4,
-       "whole": null
-      },
-      {
-       "name": "欧芹",
-       "qty": 7.5,
-       "unit": "g",
-       "buy": 7.5,
+       "buy": 21.2,
        "whole": null
       },
       {
        "name": "鸡蛋",
-       "qty": 12.3,
+       "qty": 38.8,
        "unit": "g",
-       "buy": 12.3,
-       "whole": "买1个，本餐用12g，余48g 冷藏下次用"
+       "buy": 38.8,
+       "whole": "买1个，本餐用39g，余21g 冷藏下次用"
+      },
+      {
+       "name": "西兰花",
+       "qty": 441.4,
+       "unit": "g",
+       "buy": 441.4,
+       "whole": null
+      },
+      {
+       "name": "希腊酸奶",
+       "qty": 63.6,
+       "unit": "g",
+       "buy": 63.6,
+       "whole": null
       }
      ],
      "pantry": [],
      "pantry_missing": [
-      "鸡高汤"
+      "中筋面粉",
+      "泡打粉",
+      "食盐",
+      "芝麻"
      ],
      "caveat": "",
      "nutrition": {
-      "kcal_total": 701.4,
-      "protein_total": 80.2,
-      "fat_total": 11.3,
-      "carb_total": 78.5,
-      "fiber_total": 2.8,
-      "sodium_total": 855.9,
-      "sat_fat_total": 3.0
+      "kcal_total": 622.3,
+      "protein_total": 76.0,
+      "fat_total": 14.2,
+      "carb_total": 49.7,
+      "fiber_total": 0.2,
+      "sodium_total": 521.2,
+      "sat_fat_total": 3.2
      },
-     "edible_grams": 857.4,
+     "edible_grams": 746.8,
      "per100g": {
-      "kcal_total": 81.8,
-      "protein_total": 9.4,
-      "fat_total": 1.3,
-      "carb_total": 9.2,
-      "fiber_total": 0.3,
-      "sodium_total": 99.8,
-      "sat_fat_total": 0.3
+      "kcal_total": 83.3,
+      "protein_total": 10.2,
+      "fat_total": 1.9,
+      "carb_total": 6.7,
+      "fiber_total": 0.0,
+      "sodium_total": 69.8,
+      "sat_fat_total": 0.4
      },
      "nutrition_known": true,
      "steps": [
-      "火鸡胸脯肉 280.2g：切块，平底锅少油中火煎 4 分钟至熟",
-      "橄榄油 3.2g：洗净切成适口大小，热锅少油炒 3 分钟",
-      "四季豆 222.6g：沥干冲洗，下锅翻热 2 分钟",
-      "四季豆 55.8g：沥干冲洗，下锅翻热 2 分钟",
-      "四季豆 148.4g：沥干冲洗，下锅翻热 2 分钟",
-      "这里用放硬的面包块最好，可以前一晚切好面包放置变硬。||如果面包是新鲜的，预热烤箱，将面包块铺在 2 个烤盘上，以 250°F（约 120°C）烘烤约 30 分钟，中途翻动一次，至面包完全变硬。||在大号深不粘煎锅中用中火加入黄油",
-      "融化后加入洋葱、芹菜、欧芹、鼠尾草、Bell's 火鸡调味料、1/4 小匙盐和胡椒，用中小火快炒至软化，约 5 到 10 分钟。||离火放凉几分钟，然后移至大碗，加入烤好的面包。在碗中将鸡蛋和高汤搅打均匀，倒入填料中拌匀。||预热烤箱至 425°F（约 220°C）。||擦净煎锅，用中火加入油。加入小洋葱（火葱）、欧芹、百里香和鼠尾草，煮至几乎软化，约 2 到 3 分钟。||加入芹菜煮至蔬菜软化，约 3 到 5 分钟。||加入冷冻混合蔬菜、火鸡肉、2 杯火鸡高汤、1/2 小匙盐和黑胡椒，煮至沸腾。搅拌后用中小火小火慢煮 10 分钟，边煮边搅至风味融合。||同时将 1 杯火鸡高汤与玉米淀粉混合拌匀至溶解。||倒入火鸡肉中，用中小火煮，边煮边搅至浓稠，约 4 到 6 分钟。离火，移至可入烤箱的深 9 x 13 英寸（约 23x33 厘米）烤盘。||将填料铺在火鸡馅料上。烘烤 30 到 45 分钟，或至酥皮金黄、馅料热腾冒泡。",
-      "另起锅将法式面包 70g 煮熟，沥干后拌入。"
+      "番茄罐头 5.3g：洗净切成适口大小，热锅少油炒 3 分钟",
+      "西兰花 441.4g：洗净切成适口大小，热锅少油炒 3 分钟",
+      "中碗中混合中筋面粉18g、泡打粉和盐搅匀，加希腊酸奶63.6g用叉子拌成碎屑状，取出揉约20下至光滑",
+      "烤箱预热至425°F（约220°C），烤盘铺硅胶垫",
+      "面团分4个球，擀成7英寸（18cm）薄圆片",
+      "圆片中央抹番茄5.3g，铺鸡胸肉176.5g熟片，再抹番茄5.3g、撒马苏里拉21.2g",
+      "将面团右侧折盖，再折左侧",
+      "表面刷鸡蛋38.8g蛋液，撒芝麻1g",
+      "烤约20分钟至金黄",
+      "花椰菜441.4g焯水4分钟，配卷上桌。"
      ],
-     "serving_g": 945.9,
-     "recipe_id": "R1164",
-     "portion_multiplier": 1.9788,
-     "peri": "练前碳水 · 78g｜练后蛋白 · 80g"
+     "serving_g": 780.3,
+     "recipe_id": "R558",
+     "portion_multiplier": 1.7654,
+     "peri": "练后蛋白 · 76g"
     },
     {
      "role": "甜品",
@@ -1477,25 +1550,25 @@
       "zone": "冷冻",
       "items": [
        {
-        "name": "洋葱",
-        "qty": 42.1,
+        "name": "鸡胸肉",
+        "qty": 176.5,
         "unit": "g",
-        "hint": ""
+        "hint": "拆半份分装冷冻，吃前一夜冷藏解冻"
        },
        {
-        "name": "四季豆",
-        "qty": 626.8,
-        "unit": "g",
-        "hint": ""
-       },
-       {
-        "name": "黄油",
-        "qty": 3.6,
+        "name": "西兰花",
+        "qty": 441.4,
         "unit": "g",
         "hint": ""
        },
        {
         "name": "甜椒",
+        "qty": 200.0,
+        "unit": "g",
+        "hint": ""
+       },
+       {
+        "name": "四季豆",
         "qty": 200.0,
         "unit": "g",
         "hint": ""
@@ -1506,14 +1579,20 @@
       "zone": "冷藏",
       "items": [
        {
-        "name": "鸡蛋",
-        "qty": 194.0,
+        "name": "希腊酸奶",
+        "qty": 263.6,
         "unit": "g",
         "hint": ""
        },
        {
-        "name": "欧芹",
-        "qty": 11.3,
+        "name": "马苏里拉",
+        "qty": 21.2,
+        "unit": "g",
+        "hint": ""
+       },
+       {
+        "name": "鸡蛋",
+        "qty": 205.5,
         "unit": "g",
         "hint": ""
        }
@@ -1523,50 +1602,32 @@
       "zone": "室温",
       "items": [
        {
-        "name": "藜麦",
-        "qty": 55.4,
+        "name": "火龙果",
+        "qty": 100.0,
         "unit": "g",
         "hint": ""
        },
        {
-        "name": "牛油果",
-        "qty": 42.6,
+        "name": "燕麦",
+        "qty": 40.0,
         "unit": "g",
         "hint": ""
        },
        {
-        "name": "青柠",
-        "qty": 21.0,
+        "name": "肉桂粉",
+        "qty": 8.0,
         "unit": "g",
         "hint": ""
        },
        {
-        "name": "酸奶油",
-        "qty": 17.0,
+        "name": "椰蓉",
+        "qty": 10.0,
         "unit": "g",
         "hint": ""
        },
        {
-        "name": "火鸡胸脯肉",
-        "qty": 280.2,
-        "unit": "g",
-        "hint": "拆半份分装冷冻，吃前一夜冷藏解冻"
-       },
-       {
-        "name": "橄榄油",
-        "qty": 3.2,
-        "unit": "g",
-        "hint": ""
-       },
-       {
-        "name": "玉米淀粉",
-        "qty": 7.9,
-        "unit": "g",
-        "hint": ""
-       },
-       {
-        "name": "法式面包",
-        "qty": 70.0,
+        "name": "番茄罐头",
+        "qty": 5.3,
         "unit": "g",
         "hint": ""
        },
@@ -1596,51 +1657,33 @@
        "zone": "室温",
        "items": [
         {
-         "name": "藜麦",
+         "name": "火龙果",
          "hint": "",
-         "qty": 55.4,
+         "qty": 100.0,
          "unit": "g"
         },
         {
-         "name": "牛油果",
+         "name": "燕麦",
          "hint": "",
-         "qty": 42.6,
+         "qty": 40.0,
          "unit": "g"
         },
         {
-         "name": "青柠",
+         "name": "肉桂粉",
          "hint": "",
-         "qty": 21.0,
+         "qty": 8.0,
          "unit": "g"
         },
         {
-         "name": "酸奶油",
+         "name": "椰蓉",
          "hint": "",
-         "qty": 17.0,
+         "qty": 10.0,
          "unit": "g"
         },
         {
-         "name": "火鸡胸脯肉",
-         "hint": "拆半份分装冷冻，吃前一夜冷藏解冻",
-         "qty": 280.2,
-         "unit": "g"
-        },
-        {
-         "name": "橄榄油",
+         "name": "番茄罐头",
          "hint": "",
-         "qty": 3.2,
-         "unit": "g"
-        },
-        {
-         "name": "玉米淀粉",
-         "hint": "",
-         "qty": 7.9,
-         "unit": "g"
-        },
-        {
-         "name": "法式面包",
-         "hint": "",
-         "qty": 70.0,
+         "qty": 5.3,
          "unit": "g"
         },
         {
@@ -1661,17 +1704,23 @@
        "zone": "冷藏",
        "items": [
         {
-         "name": "鸡蛋",
+         "name": "希腊酸奶",
          "hint": "",
-         "qty": 3.2,
-         "unit": "个",
-         "note": "194g"
+         "qty": 263.6,
+         "unit": "g"
         },
         {
-         "name": "欧芹",
+         "name": "马苏里拉",
          "hint": "",
-         "qty": 11.3,
+         "qty": 21.2,
          "unit": "g"
+        },
+        {
+         "name": "鸡蛋",
+         "hint": "",
+         "qty": 3.4,
+         "unit": "个",
+         "note": "206g"
         }
        ]
       },
@@ -1679,25 +1728,25 @@
        "zone": "冷冻",
        "items": [
         {
-         "name": "洋葱",
-         "hint": "",
-         "qty": 42.1,
+         "name": "鸡胸肉",
+         "hint": "拆半份分装冷冻，吃前一夜冷藏解冻",
+         "qty": 176.5,
          "unit": "g"
         },
         {
-         "name": "四季豆",
+         "name": "西兰花",
          "hint": "",
-         "qty": 626.8,
-         "unit": "g"
-        },
-        {
-         "name": "黄油",
-         "hint": "",
-         "qty": 3.6,
+         "qty": 441.4,
          "unit": "g"
         },
         {
          "name": "甜椒",
+         "hint": "",
+         "qty": 200.0,
+         "unit": "g"
+        },
+        {
+         "name": "四季豆",
          "hint": "",
          "qty": 200.0,
          "unit": "g"
@@ -1715,39 +1764,46 @@
    "weekday": "周五",
    "iso_date": "2026-12-11",
    "theme": "休息日",
-   "active_min": 30,
-   "total_min": 45,
+   "active_min": 25,
+   "total_min": 40,
    "dishes": [
     {
      "role": "简餐",
-     "name": "冷盘拼·鸡蛋+番茄+全麦面包+鹰嘴豆泥",
-     "cook_min": 5,
+     "name": "沙拉盘·黄瓜+紫甘蓝+鸡胸肉+菲达奶酪+芥末",
+     "cook_min": 10,
      "camera": false,
      "kid_ok": false,
      "ing": [
       {
-       "name": "鸡蛋",
-       "qty": 130.5,
+       "name": "西葫芦",
+       "qty": 174.0,
        "unit": "g",
-       "buy": 130.5,
-       "whole": "买3个，本餐用130g，余50g 冷藏下次用"
+       "buy": 174.0,
+       "whole": "买1根，本餐用174g，余326g 冷藏下次用"
       },
       {
-       "name": "番茄罐头",
-       "qty": 116.0,
+       "name": "四季豆",
+       "qty": 174.0,
        "unit": "g",
-       "buy": 116.0,
+       "buy": 174.0,
        "whole": null
       },
       {
-       "name": "全麦面包",
-       "qty": 58.0,
+       "name": "鸡胸肉",
+       "qty": 145.0,
        "unit": "g",
-       "buy": 58.0,
+       "buy": 145.0,
        "whole": null
       },
       {
-       "name": "鹰嘴豆罐头",
+       "name": "菲达奶酪",
+       "qty": 17.4,
+       "unit": "g",
+       "buy": 17.4,
+       "whole": null
+      },
+      {
+       "name": "芥末",
        "qty": 21.8,
        "unit": "g",
        "buy": 21.8,
@@ -1758,129 +1814,110 @@
      "pantry_missing": [],
      "caveat": "",
      "nutrition": {
-      "kcal_total": 416.4,
-      "protein_total": 29.4,
-      "fat_total": 13.4,
-      "carb_total": 45.4,
-      "fiber_total": 7.8,
-      "sodium_total": 395.8,
-      "sat_fat_total": 0.0
+      "kcal_total": 308.3,
+      "protein_total": 44.4,
+      "fat_total": 8.2,
+      "carb_total": 19.3,
+      "fiber_total": 1.9,
+      "sodium_total": 480.0,
+      "sat_fat_total": 3.2
      },
-     "edible_grams": 326.3,
+     "edible_grams": 532.2,
      "per100g": {
-      "kcal_total": 127.6,
-      "protein_total": 9.0,
-      "fat_total": 4.1,
-      "carb_total": 13.9,
-      "fiber_total": 2.4,
-      "sodium_total": 121.3,
-      "sat_fat_total": 0.0
+      "kcal_total": 57.9,
+      "protein_total": 8.3,
+      "fat_total": 1.5,
+      "carb_total": 3.6,
+      "fiber_total": 0.4,
+      "sodium_total": 90.2,
+      "sat_fat_total": 0.6
      },
      "nutrition_known": true,
      "steps": [
-      "番茄罐头 116g：洗净切成适口大小，热锅少油炒 3 分钟",
-      "鹰嘴豆罐头 21.8g：沥干冲洗，下锅翻热 2 分钟",
-      "鸡蛋 130.5g：冷水下锅煮 8 分钟，过凉剥壳切片，切片摆盘",
-      "番茄 116g：洗净切块，摆在旁边",
-      "全麦面包 58g：取两片，切片摆盘",
-      "鹰嘴豆泥 21.8g：直接取用，装小碟蘸食。"
+      "西葫芦 174g：洗净切成适口大小，热锅少油炒 3 分钟",
+      "四季豆 174g：沥干冲洗，下锅翻热 2 分钟",
+      "意面 60g：沸水煮 8–10 分钟至 al dente，沥干过凉",
+      "菲达奶酪 145g：用手掰成小块",
+      "橄榄 145g：沥干，对半切，切块",
+      "鹰嘴豆泥 21.8g：直接取用，与所有食材拌匀。",
+      "另起锅加少量油，放入黄瓜 174g 炒至断生，拌入主料。另起锅加少量油，放入紫甘蓝 174g 炒至断生，拌入主料。另起锅将鸡胸肉 145g 煎至两面金黄、内部熟透，与其他食材一同装盘。加入芥末 21.8g，与其余食材拌匀。"
      ],
-     "serving_g": 326.2,
-     "recipe_id": "R9213",
+     "serving_g": 532.1,
+     "recipe_id": "R9127",
      "portion_multiplier": 1.45
     },
     {
      "role": "主菜",
-     "name": "西兰花奶酪酿鸡胸",
-     "cook_min": 25,
+     "name": "三文鱼藜麦西兰花碗",
+     "cook_min": 15,
      "camera": false,
      "kid_ok": false,
      "ing": [
       {
-       "name": "西兰花",
-       "qty": 78.7,
+       "name": "鳕鱼",
+       "qty": 247.9,
        "unit": "g",
-       "buy": 78.7,
+       "buy": 247.9,
        "whole": null
       },
       {
-       "name": "鸡胸肉",
-       "qty": 417.5,
+       "name": "藜麦",
+       "qty": 114.4,
        "unit": "g",
-       "buy": 417.5,
-       "whole": null
-      },
-      {
-       "name": "鸡蛋",
-       "qty": 25.7,
-       "unit": "g",
-       "buy": 25.7,
-       "whole": "买1个，本餐用26g，余34g 冷藏下次用"
-      },
-      {
-       "name": "面包糠",
-       "qty": 6.8,
-       "unit": "g",
-       "buy": 6.8,
+       "buy": 114.4,
        "whole": null
       },
       {
        "name": "西兰花",
-       "qty": 349.0,
+       "qty": 381.3,
        "unit": "g",
-       "buy": 349.0,
+       "buy": 381.3,
+       "whole": null
+      },
+      {
+       "name": "橄榄油",
+       "qty": 7.6,
+       "unit": "g",
+       "buy": 7.6,
        "whole": null
       }
      ],
      "pantry": [
-      "橄榄油"
+      "盐",
+      "大蒜",
+      "黑胡椒"
      ],
-     "pantry_missing": [
-      "水",
-      "切达奶酪",
-      "食盐"
-     ],
+     "pantry_missing": [],
      "caveat": "",
      "nutrition": {
-      "kcal_total": 875.8,
-      "protein_total": 130.9,
-      "fat_total": 28.4,
-      "carb_total": 24.3,
-      "fiber_total": 0.3,
-      "sodium_total": 691.2,
-      "sat_fat_total": 9.9
+      "kcal_total": 826.5,
+      "protein_total": 76.3,
+      "fat_total": 19.8,
+      "carb_total": 86.0,
+      "fiber_total": 13.5,
+      "sodium_total": 1098.4,
+      "sat_fat_total": 4.6
      },
-     "edible_grams": 877.7,
+     "edible_grams": 751.2,
      "per100g": {
-      "kcal_total": 99.8,
-      "protein_total": 14.9,
-      "fat_total": 3.2,
-      "carb_total": 2.8,
-      "fiber_total": 0.0,
-      "sodium_total": 78.8,
-      "sat_fat_total": 1.1
+      "kcal_total": 110.0,
+      "protein_total": 10.2,
+      "fat_total": 2.6,
+      "carb_total": 11.4,
+      "fiber_total": 1.8,
+      "sodium_total": 146.2,
+      "sat_fat_total": 0.6
      },
      "nutrition_known": true,
      "steps": [
-      "鸡胸肉 417.5g：切块，平底锅少油中火煎 4 分钟至熟",
-      "预热烤箱至 425F（约 220°C）。给烤盘喷油。",
-      "将西兰花放入微波炉，加 1 大匙水，盖上盖子烹煮 1 分钟至变软。沥干并用 1/4 小匙盐调味。",
-      "在小碗中混合鸡蛋、水和少许盐，用叉子打散",
-      "暂置一旁。另一碗中放入面包糠。",
-      "若鸡胸不够 1/4 英寸（约 0.6 厘米）薄，用蜡纸和肉锤敲薄。鸡胸两面用 1/2 小匙盐调味。在鸡胸中央放半片奶酪，铺上 2 大匙西兰花。",
-      "将鸡胸卷起完全包住奶酪，必要时用牙签固定两端。",
-      "将鸡胸蘸蛋液，再裹面包糠，移至烤盘。鸡胸两面喷油，烘烤约 25 分钟至熟。取出牙签后食用。",
-      "预热空气炸锅至 400F（约 200°C）。给烤盘喷油。",
-      "将西兰花放入微波炉，加 1 大匙水，盖上盖子烹煮 1 分钟至变软。沥干并用 1/4 小匙盐调味。",
-      "在小碗中混合鸡蛋、水和少许盐，用叉子打散",
-      "暂置一旁。另一碗中放入面包糠。",
-      "若鸡胸不够薄难以卷起，用蜡纸和肉锤敲薄。鸡胸两面用 1/2 小匙盐调味。在鸡胸中央放半片奶酪，铺上 2 大匙西兰花。",
-      "将鸡胸卷起完全包住奶酪，必要时用牙签固定两端。",
-      "将鸡胸蘸蛋液，再裹面包糠，移至操作台面。鸡胸两面喷油，分批移入空气炸锅炸篮。烹煮约 14 至 16 分钟，中途翻面，至鸡胸中心熟透。食用前取出牙签。"
+      "鳕鱼 247.9g：两面抹盐，平底锅少油煎 3 分钟至熟",
+      "藜麦114.4g水煮12分钟沥干",
+      "西兰花381.3g焯水3分钟",
+      "鲑鱼247.9g抹盐，橄榄油7.6g两面各煎3分钟，装碗。"
      ],
-     "serving_g": 920.5,
-     "recipe_id": "R406",
-     "portion_multiplier": 1.7109
+     "serving_g": 764.5,
+     "recipe_id": "R220",
+     "portion_multiplier": 1.9066
     }
    ],
    "prep": {
@@ -1889,31 +1926,32 @@
       "zone": "冷冻",
       "items": [
        {
-        "name": "西兰花",
-        "qty": 427.7,
+        "name": "西葫芦",
+        "qty": 174.0,
+        "unit": "g",
+        "hint": "冷藏，一周内吃完"
+       },
+       {
+        "name": "四季豆",
+        "qty": 174.0,
         "unit": "g",
         "hint": ""
        },
        {
         "name": "鸡胸肉",
-        "qty": 417.5,
+        "qty": 145.0,
         "unit": "g",
         "hint": "拆半份分装冷冻，吃前一夜冷藏解冻"
-       }
-      ]
-     },
-     {
-      "zone": "冷藏",
-      "items": [
-       {
-        "name": "鸡蛋",
-        "qty": 156.2,
-        "unit": "g",
-        "hint": ""
        },
        {
-        "name": "面包糠",
-        "qty": 6.8,
+        "name": "鳕鱼",
+        "qty": 247.9,
+        "unit": "g",
+        "hint": "拆半份分装冷冻，吃前一夜冷藏解冻"
+       },
+       {
+        "name": "西兰花",
+        "qty": 381.3,
         "unit": "g",
         "hint": ""
        }
@@ -1923,20 +1961,26 @@
       "zone": "室温",
       "items": [
        {
-        "name": "番茄罐头",
-        "qty": 116.0,
+        "name": "菲达奶酪",
+        "qty": 17.4,
         "unit": "g",
         "hint": ""
        },
        {
-        "name": "全麦面包",
-        "qty": 58.0,
-        "unit": "g",
-        "hint": ""
-       },
-       {
-        "name": "鹰嘴豆罐头",
+        "name": "芥末",
         "qty": 21.8,
+        "unit": "g",
+        "hint": ""
+       },
+       {
+        "name": "藜麦",
+        "qty": 114.4,
+        "unit": "g",
+        "hint": ""
+       },
+       {
+        "name": "橄榄油",
+        "qty": 7.6,
         "unit": "g",
         "hint": ""
        }
@@ -1944,7 +1988,9 @@
      }
     ],
     "pantry": [
-     "橄榄油"
+     "盐",
+     "大蒜",
+     "黑胡椒"
     ],
     "missing_pantry": []
    },
@@ -1956,39 +2002,27 @@
        "zone": "室温",
        "items": [
         {
-         "name": "番茄罐头",
+         "name": "菲达奶酪",
          "hint": "",
-         "qty": 116.0,
+         "qty": 17.4,
          "unit": "g"
         },
         {
-         "name": "全麦面包",
-         "hint": "",
-         "qty": 58.0,
-         "unit": "g"
-        },
-        {
-         "name": "鹰嘴豆罐头",
+         "name": "芥末",
          "hint": "",
          "qty": 21.8,
          "unit": "g"
-        }
-       ]
-      },
-      {
-       "zone": "冷藏",
-       "items": [
-        {
-         "name": "鸡蛋",
-         "hint": "",
-         "qty": 2.6,
-         "unit": "个",
-         "note": "156g"
         },
         {
-         "name": "面包糠",
+         "name": "藜麦",
          "hint": "",
-         "qty": 6.8,
+         "qty": 114.4,
+         "unit": "g"
+        },
+        {
+         "name": "橄榄油",
+         "hint": "",
+         "qty": 7.6,
          "unit": "g"
         }
        ]
@@ -1997,15 +2031,33 @@
        "zone": "冷冻",
        "items": [
         {
-         "name": "西兰花",
+         "name": "西葫芦",
+         "hint": "冷藏，一周内吃完",
+         "qty": 174.0,
+         "unit": "g"
+        },
+        {
+         "name": "四季豆",
          "hint": "",
-         "qty": 427.7,
+         "qty": 174.0,
          "unit": "g"
         },
         {
          "name": "鸡胸肉",
          "hint": "拆半份分装冷冻，吃前一夜冷藏解冻",
-         "qty": 417.5,
+         "qty": 145.0,
+         "unit": "g"
+        },
+        {
+         "name": "鳕鱼",
+         "hint": "拆半份分装冷冻，吃前一夜冷藏解冻",
+         "qty": 247.9,
+         "unit": "g"
+        },
+        {
+         "name": "西兰花",
+         "hint": "",
+         "qty": 381.3,
          "unit": "g"
         }
        ]
@@ -2021,172 +2073,161 @@
    "weekday": "周六",
    "iso_date": "2026-12-12",
    "theme": "休息日",
-   "active_min": 35,
-   "total_min": 50,
+   "active_min": 38,
+   "total_min": 53,
    "dishes": [
     {
      "role": "简餐",
-     "name": "蘑菇西洋菜炒蛋",
-     "cook_min": 15,
+     "name": "藜麦牛奶蛋莓碗",
+     "cook_min": 8,
      "camera": false,
      "kid_ok": false,
      "ing": [
       {
-       "name": "蘑菇",
-       "qty": 30.4,
+       "name": "藜麦",
+       "qty": 105.6,
        "unit": "g",
-       "buy": 30.4,
+       "buy": 105.6,
        "whole": null
       },
       {
-       "name": "西兰花",
-       "qty": 332.1,
+       "name": "半脱脂奶",
+       "qty": 156.0,
        "unit": "g",
-       "buy": 332.1,
+       "buy": 156.0,
        "whole": null
       },
       {
        "name": "鸡蛋",
-       "qty": 158.0,
+       "qty": 84.0,
        "unit": "g",
-       "buy": 158.0,
-       "whole": "买3个，本餐用158g，余22g 冷藏下次用"
+       "buy": 84.0,
+       "whole": "买2个，本餐用84g，余36g 冷藏下次用"
       },
       {
-       "name": "鸡蛋的蛋白",
-       "qty": 79.8,
+       "name": "蓝莓",
+       "qty": 120.0,
        "unit": "g",
-       "buy": 79.8,
+       "buy": 120.0,
        "whole": null
       },
       {
-       "name": "奶酪",
-       "qty": 13.0,
+       "name": "杏仁",
+       "qty": 9.6,
        "unit": "g",
-       "buy": 13.0,
+       "buy": 9.6,
        "whole": null
       }
      ],
      "pantry": [
-      "橄榄油",
-      "洋葱"
+      "盐"
      ],
-     "pantry_missing": [
-      "水",
-      "食盐"
-     ],
+     "pantry_missing": [],
      "caveat": "",
      "nutrition": {
-      "kcal_total": 550.3,
-      "protein_total": 47.4,
-      "fat_total": 31.4,
-      "carb_total": 23.0,
-      "fiber_total": 1.1,
-      "sodium_total": 1114.0,
-      "sat_fat_total": 2.9
+      "kcal_total": 685.2,
+      "protein_total": 30.6,
+      "fat_total": 22.7,
+      "carb_total": 91.0,
+      "fiber_total": 15.6,
+      "sodium_total": 322.6,
+      "sat_fat_total": 1.8
      },
-     "edible_grams": 613.3,
+     "edible_grams": 475.2,
      "per100g": {
-      "kcal_total": 89.7,
-      "protein_total": 7.7,
-      "fat_total": 5.1,
-      "carb_total": 3.8,
-      "fiber_total": 0.2,
-      "sodium_total": 181.6,
-      "sat_fat_total": 0.5
+      "kcal_total": 144.2,
+      "protein_total": 6.4,
+      "fat_total": 4.8,
+      "carb_total": 19.1,
+      "fiber_total": 3.3,
+      "sodium_total": 67.9,
+      "sat_fat_total": 0.4
      },
      "nutrition_known": true,
      "steps": [
-      "西兰花 332.1g：洗净切成适口大小，热锅少油炒 3 分钟",
-      "碗中打散鸡蛋158g、蛋白79.8g、水3g、食盐1g和黑胡椒至均匀",
-      "中号不粘锅中火加热橄榄油4g",
-      "下洋葱25g末炒3-4分钟至软并金黄",
-      "加蘑菇30.4g片煮3-4分钟至软",
-      "加西洋菜332.1g炒至萎蔫",
-      "倒入蛋液，翻炒至鸡蛋变稠、无液体蛋液残留",
-      "拌入奶酪13g，炒至融化即可上桌。",
-      "加入鸡蛋的蛋白 79.8g，与其余食材拌匀。"
+      "蓝莓 120g：洗净切成适口大小，热锅少油炒 3 分钟",
+      "熟藜麦105.6g微波高火1分钟",
+      "鸡蛋84g水煮切半",
+      "半脱脂奶156g倒碗，加熟藜麦、草莓120g、杏仁9.6g，撒盐0.3g。"
      ],
-     "serving_g": 661.2,
-     "recipe_id": "R551",
-     "portion_multiplier": 1.45
+     "serving_g": 475.2,
+     "recipe_id": "R006",
+     "portion_multiplier": 1.2
     },
     {
      "role": "主菜",
-     "name": "鸡肉丸配柠檬罗勒青酱白豆泥",
-     "cook_min": 20,
+     "name": "地中海风味鸡胸肉",
+     "cook_min": 30,
      "camera": false,
      "kid_ok": false,
      "ing": [
       {
-       "name": "鹰嘴豆罐头",
-       "qty": 142.4,
-       "unit": "g",
-       "buy": 142.4,
-       "whole": null
-      },
-      {
        "name": "鸡胸肉",
-       "qty": 152.1,
+       "qty": 301.7,
        "unit": "g",
-       "buy": 152.1,
+       "buy": 301.7,
        "whole": null
       },
       {
-       "name": "蒜",
-       "qty": 2.0,
+       "name": "番茄罐头",
+       "qty": 413.8,
        "unit": "g",
-       "buy": 2.0,
+       "buy": 413.8,
        "whole": null
       },
       {
-       "name": "帕玛森干酪",
-       "qty": 16.8,
+       "name": "西兰花",
+       "qty": 37.9,
        "unit": "g",
-       "buy": 16.8,
+       "buy": 37.9,
        "whole": null
-      },
-      {
-       "name": "柠檬",
-       "qty": 20.1,
-       "unit": "g",
-       "buy": 20.1,
-       "whole": "买1个，本餐用20g，余80g 冷藏下次用"
       }
      ],
-     "pantry": [],
-     "pantry_missing": [],
+     "pantry": [
+      "盐",
+      "橄榄油",
+      "洋葱",
+      "大蒜",
+      "牛至"
+     ],
+     "pantry_missing": [
+      "高汤",
+      "橄榄",
+      "欧芹"
+     ],
      "caveat": "",
      "nutrition": {
-      "kcal_total": 780.4,
-      "protein_total": 74.2,
-      "fat_total": 14.0,
-      "carb_total": 89.0,
-      "fiber_total": 16.8,
-      "sodium_total": 344.7,
-      "sat_fat_total": 5.6
+      "kcal_total": 681.4,
+      "protein_total": 83.8,
+      "fat_total": 20.3,
+      "carb_total": 43.5,
+      "fiber_total": 8.0,
+      "sodium_total": 484.1,
+      "sat_fat_total": 3.6
      },
-     "edible_grams": 333.4,
+     "edible_grams": 753.4,
      "per100g": {
-      "kcal_total": 234.1,
-      "protein_total": 22.3,
-      "fat_total": 4.2,
-      "carb_total": 26.7,
-      "fiber_total": 5.0,
-      "sodium_total": 103.4,
-      "sat_fat_total": 1.7
+      "kcal_total": 90.4,
+      "protein_total": 11.1,
+      "fat_total": 2.7,
+      "carb_total": 5.8,
+      "fiber_total": 1.1,
+      "sodium_total": 64.3,
+      "sat_fat_total": 0.5
      },
      "nutrition_known": true,
      "steps": [
-      "鹰嘴豆罐头 142.4g：沥干冲洗，下锅翻热 2 分钟",
-      "鸡胸肉 152.1g：切块，平底锅少油中火煎 4 分钟至熟",
-      "在中碗中用叉子背将 ⅓ 杯沥干的豆压成泥。其余留用。 || 将鸡肉馅、洋葱粉和盐加入压碎的豆碗中，拌匀。 || 在高速料理机中搅打罗勒、大蒜、帕玛森干酪、柠檬皮屑和汁。 || 取两大匙青酱加入鸡肉馅中拌匀。将鸡肉整形成 12 个丸子，每个约 3 大匙。 || 将剩余豆加入料理机，搅打至非常顺滑",
-      "如有需要，按大匙分次加入留用的豆液。 || 给有高边的煎锅喷油。用中低火烹煮肉丸至熟透，约 10 分钟，使每面金黄。取出锅，暂置一旁。用湿纸巾将锅擦净。 || 转小火，将留用的白豆青酱放入同一锅中，加入 ¼ 杯豆液*，搅拌，如有需要加几大匙水。加入肉丸，小火慢煮至酱汁增稠，约 2 至 3 分钟。",
-      "另起锅加少量油，放入罐装低钠白芸豆 142.4g 炒至断生，拌入主料。"
+      "鸡胸肉 301.7g：切块，平底锅少油中火煎 4 分钟至熟",
+      "番茄罐头 413.8g：洗净切成适口大小，热锅少油炒 3 分钟",
+      "西兰花 37.9g：洗净切成适口大小，热锅少油炒 3 分钟",
+      "用厨房纸将鸡肉拍干，用盐和胡椒调味。在大号煎锅中中高火加热 1 大匙油至刚冒烟。煎鸡肉至金黄，每面约 5 分钟。移至盘中，覆锡纸。",
+      "在空煎锅中加入剩余的油和洋葱，中火烹煮至洋葱轻微上色，约 5 分钟。拌入大蒜，烹煮至散发香气，约 30 秒。加入高汤、橄榄和煎好的鸡肉及积存的汁水，煮至沸腾。转小火，盖上盖子小火慢煮，至鸡肉熟透，2 至 4 分钟。",
+      "将鸡肉移至餐盘。将番茄加入煎锅，烹煮至刚变软，约 1 分钟。离火，拌入牛至和欧芹，用盐和胡椒调味。将蔬菜混合物舀在鸡肉上。上桌。",
+      "另起锅加少量油，放入菜花 37.9g 炒至断生，拌入主料。"
      ],
-     "serving_g": 333.8,
-     "recipe_id": "R1231",
-     "portion_multiplier": 1.3404
+     "serving_g": 937.7,
+     "recipe_id": "R034",
+     "portion_multiplier": 1.8068
     }
    ],
    "prep": {
@@ -2195,32 +2236,20 @@
       "zone": "冷冻",
       "items": [
        {
-        "name": "蘑菇",
-        "qty": 30.4,
-        "unit": "g",
-        "hint": "易坏，3 天内吃完"
-       },
-       {
-        "name": "西兰花",
-        "qty": 332.1,
+        "name": "蓝莓",
+        "qty": 120.0,
         "unit": "g",
         "hint": ""
        },
        {
         "name": "鸡胸肉",
-        "qty": 152.1,
+        "qty": 301.7,
         "unit": "g",
         "hint": "拆半份分装冷冻，吃前一夜冷藏解冻"
        },
        {
-        "name": "蒜",
-        "qty": 2.0,
-        "unit": "g",
-        "hint": ""
-       },
-       {
-        "name": "帕玛森干酪",
-        "qty": 16.8,
+        "name": "西兰花",
+        "qty": 37.9,
         "unit": "g",
         "hint": ""
        }
@@ -2230,8 +2259,14 @@
       "zone": "冷藏",
       "items": [
        {
+        "name": "半脱脂奶",
+        "qty": 156.0,
+        "unit": "g",
+        "hint": ""
+       },
+       {
         "name": "鸡蛋",
-        "qty": 158.0,
+        "qty": 84.0,
         "unit": "g",
         "hint": ""
        }
@@ -2241,26 +2276,20 @@
       "zone": "室温",
       "items": [
        {
-        "name": "鸡蛋的蛋白",
-        "qty": 79.8,
+        "name": "藜麦",
+        "qty": 105.6,
         "unit": "g",
         "hint": ""
        },
        {
-        "name": "奶酪",
-        "qty": 13.0,
+        "name": "杏仁",
+        "qty": 9.6,
         "unit": "g",
         "hint": ""
        },
        {
-        "name": "鹰嘴豆罐头",
-        "qty": 142.4,
-        "unit": "g",
-        "hint": ""
-       },
-       {
-        "name": "柠檬",
-        "qty": 20.1,
+        "name": "番茄罐头",
+        "qty": 413.8,
         "unit": "g",
         "hint": ""
        }
@@ -2268,8 +2297,11 @@
      }
     ],
     "pantry": [
+     "盐",
      "橄榄油",
-     "洋葱"
+     "洋葱",
+     "大蒜",
+     "牛至"
     ],
     "missing_pantry": []
    },
@@ -2281,27 +2313,21 @@
        "zone": "室温",
        "items": [
         {
-         "name": "鸡蛋的蛋白",
+         "name": "藜麦",
          "hint": "",
-         "qty": 79.8,
+         "qty": 105.6,
          "unit": "g"
         },
         {
-         "name": "奶酪",
+         "name": "杏仁",
          "hint": "",
-         "qty": 13.0,
+         "qty": 9.6,
          "unit": "g"
         },
         {
-         "name": "鹰嘴豆罐头",
+         "name": "番茄罐头",
          "hint": "",
-         "qty": 142.4,
-         "unit": "g"
-        },
-        {
-         "name": "柠檬",
-         "hint": "",
-         "qty": 20.1,
+         "qty": 413.8,
          "unit": "g"
         }
        ]
@@ -2310,11 +2336,17 @@
        "zone": "冷藏",
        "items": [
         {
+         "name": "半脱脂奶",
+         "hint": "",
+         "qty": 156.0,
+         "unit": "g"
+        },
+        {
          "name": "鸡蛋",
          "hint": "",
-         "qty": 2.6,
+         "qty": 1.4,
          "unit": "个",
-         "note": "158g"
+         "note": "84g"
         }
        ]
       },
@@ -2322,33 +2354,21 @@
        "zone": "冷冻",
        "items": [
         {
-         "name": "蘑菇",
-         "hint": "易坏，3 天内吃完",
-         "qty": 30.4,
-         "unit": "g"
-        },
-        {
-         "name": "西兰花",
+         "name": "蓝莓",
          "hint": "",
-         "qty": 332.1,
+         "qty": 120.0,
          "unit": "g"
         },
         {
          "name": "鸡胸肉",
          "hint": "拆半份分装冷冻，吃前一夜冷藏解冻",
-         "qty": 152.1,
+         "qty": 301.7,
          "unit": "g"
         },
         {
-         "name": "蒜",
+         "name": "西兰花",
          "hint": "",
-         "qty": 2.0,
-         "unit": "g"
-        },
-        {
-         "name": "帕玛森干酪",
-         "hint": "",
-         "qty": 16.8,
+         "qty": 37.9,
          "unit": "g"
         }
        ]
@@ -2364,184 +2384,154 @@
    "weekday": "周日",
    "iso_date": "2026-12-13",
    "theme": "有氧日",
-   "active_min": 25,
-   "total_min": 40,
+   "active_min": 23,
+   "total_min": 38,
    "dishes": [
     {
      "role": "简餐",
-     "name": "燕麦鸡腿咸粥配羽衣甘蓝",
-     "cook_min": 10,
+     "name": "酸奶碗·希腊酸奶+火龙果+燕麦+肉桂粉+腰果",
+     "cook_min": 3,
      "camera": false,
      "kid_ok": false,
      "ing": [
+      {
+       "name": "希腊酸奶",
+       "qty": 290.0,
+       "unit": "g",
+       "buy": 290.0,
+       "whole": null
+      },
+      {
+       "name": "火龙果",
+       "qty": 145.0,
+       "unit": "g",
+       "buy": 145.0,
+       "whole": null
+      },
       {
        "name": "燕麦",
-       "qty": 42.0,
+       "qty": 58.0,
        "unit": "g",
-       "buy": 42.0,
+       "buy": 58.0,
        "whole": null
       },
       {
-       "name": "半脱脂奶",
-       "qty": 180.0,
+       "name": "肉桂粉",
+       "qty": 11.6,
        "unit": "g",
-       "buy": 180.0,
+       "buy": 11.6,
        "whole": null
       },
       {
-       "name": "鸡腿肉",
-       "qty": 108.0,
+       "name": "腰果",
+       "qty": 14.5,
        "unit": "g",
-       "buy": 108.0,
-       "whole": null
-      },
-      {
-       "name": "白芸豆",
-       "qty": 144.0,
-       "unit": "g",
-       "buy": 144.0,
-       "whole": null
-      }
-     ],
-     "pantry": [
-      "盐"
-     ],
-     "pantry_missing": [
-      "姜"
-     ],
-     "caveat": "",
-     "nutrition": {
-      "kcal_total": 531.1,
-      "protein_total": 36.3,
-      "fat_total": 18.0,
-      "carb_total": 60.0,
-      "fiber_total": 8.9,
-      "sodium_total": 841.0,
-      "sat_fat_total": 5.8
-     },
-     "edible_grams": 474.0,
-     "per100g": {
-      "kcal_total": 112.0,
-      "protein_total": 7.7,
-      "fat_total": 3.8,
-      "carb_total": 12.7,
-      "fiber_total": 1.9,
-      "sodium_total": 177.4,
-      "sat_fat_total": 1.2
-     },
-     "nutrition_known": true,
-     "steps": [
-      "白芸豆 144g：沥干冲洗，下锅翻热 2 分钟",
-      "鸡腿肉108g切丁、姜2g切丝，少油炒2分钟",
-      "加燕麦42g+奶180g+水200ml小火煮8分钟",
-      "最后下羽衣甘蓝60g+羽衣甘蓝60g煮1分钟，加盐。",
-      "最后加入半脱脂奶 180g，拌匀即可。"
-     ],
-     "serving_g": 477.6,
-     "recipe_id": "R102",
-     "portion_multiplier": 1.2
-    },
-    {
-     "role": "主菜",
-     "name": "托斯卡纳白芸豆配虾、菠菜和菲达奶酪配红洋葱、羽衣甘蓝",
-     "cook_min": 15,
-     "camera": false,
-     "kid_ok": false,
-     "ing": [
-      {
-       "name": "橄榄油",
-       "qty": 4.2,
-       "unit": "g",
-       "buy": 4.2,
-       "whole": null
-      },
-      {
-       "name": "大虾",
-       "qty": 218.0,
-       "unit": "g",
-       "buy": 218.0,
-       "whole": null
-      },
-      {
-       "name": "洋葱",
-       "qty": 53.0,
-       "unit": "g",
-       "buy": 53.0,
-       "whole": null
-      },
-      {
-       "name": "蒜",
-       "qty": 5.8,
-       "unit": "g",
-       "buy": 5.8,
-       "whole": null
-      },
-      {
-       "name": "黑醋",
-       "qty": 13.9,
-       "unit": "g",
-       "buy": 13.9,
-       "whole": null
-      },
-      {
-       "name": "鹰嘴豆罐头",
-       "qty": 204.6,
-       "unit": "g",
-       "buy": 204.6,
-       "whole": null
-      },
-      {
-       "name": "白芸豆",
-       "qty": 72.2,
-       "unit": "g",
-       "buy": 72.2,
-       "whole": null
-      },
-      {
-       "name": "菲达奶酪",
-       "qty": 20.2,
-       "unit": "g",
-       "buy": 20.2,
+       "buy": 14.5,
        "whole": null
       }
      ],
      "pantry": [],
-     "pantry_missing": [
-      "低钠鸡高汤"
-     ],
+     "pantry_missing": [],
      "caveat": "",
      "nutrition": {
-      "kcal_total": 1115.3,
-      "protein_total": 96.0,
-      "fat_total": 19.2,
-      "carb_total": 141.2,
-      "fiber_total": 27.8,
-      "sodium_total": 768.5,
-      "sat_fat_total": 3.9
+      "kcal_total": 602.9,
+      "protein_total": 28.6,
+      "fat_total": 8.6,
+      "carb_total": 102.8,
+      "fiber_total": 13.5,
+      "sodium_total": 232.0,
+      "sat_fat_total": 0.4
      },
-     "edible_grams": 591.9,
+     "edible_grams": 519.1,
      "per100g": {
-      "kcal_total": 188.4,
-      "protein_total": 16.2,
-      "fat_total": 3.2,
-      "carb_total": 23.9,
-      "fiber_total": 4.7,
-      "sodium_total": 129.8,
-      "sat_fat_total": 0.7
+      "kcal_total": 116.1,
+      "protein_total": 5.5,
+      "fat_total": 1.7,
+      "carb_total": 19.8,
+      "fiber_total": 2.6,
+      "sodium_total": 44.7,
+      "sat_fat_total": 0.1
      },
      "nutrition_known": true,
      "steps": [
-      "橄榄油 4.2g：洗净切成适口大小，热锅少油炒 3 分钟",
-      "鹰嘴豆罐头 204.6g：沥干冲洗，下锅翻热 2 分钟",
-      "大号不粘锅中以中高火加热1小匙油，加少许盐烹煮大虾218g至刚变不透明约2至3分钟，移至盘中",
-      "在同一锅中以中高火加热剩余的油，加入红洋葱53g、大蒜5.8g和鼠尾草，烹煮4分钟偶尔搅拌至金黄",
-      "拌入黑醋13.9g烹煮30秒，加入低钠鸡高汤30g煮至沸腾烹煮2分钟，拌入罐装白芸豆204.6g和羽衣甘蓝72.2g烹煮至羽衣甘蓝变软约2至3分钟",
-      "离火拌入虾，铺上菲达奶酪20.2g分装到4个碗中。"
+      "希腊酸奶 290g 倒入碗中，用勺背压平",
+      "燕麦 58g 拌入碗中",
+      "火龙果 145g：去皮切块，铺在表面",
+      "肉桂粉 11.6g 撒在表面",
+      "腰果 14.5g：略压碎，撒在最上层。"
      ],
-     "serving_g": 649.1,
-     "recipe_id": "R1433",
-     "portion_multiplier": 1.9262,
-     "peri": "练前碳水 · 141g｜练后蛋白 · 96g"
+     "serving_g": 519.1,
+     "recipe_id": "R9019",
+     "portion_multiplier": 1.45,
+     "peri": "练前碳水 · 103g"
+    },
+    {
+     "role": "主菜",
+     "name": "法式修整羊排",
+     "cook_min": 20,
+     "camera": false,
+     "kid_ok": false,
+     "ing": [
+      {
+       "name": "羊排",
+       "qty": 410.7,
+       "unit": "g",
+       "buy": 410.7,
+       "whole": null
+      },
+      {
+       "name": "芦笋",
+       "qty": 417.4,
+       "unit": "g",
+       "buy": 417.4,
+       "whole": null
+      }
+     ],
+     "pantry": [
+      "大蒜",
+      "迷迭香",
+      "盐"
+     ],
+     "pantry_missing": [
+      "柠檬"
+     ],
+     "caveat": "",
+     "nutrition": {
+      "kcal_total": 908.1,
+      "protein_total": 89.5,
+      "fat_total": 54.4,
+      "carb_total": 15.2,
+      "fiber_total": 5.7,
+      "sodium_total": 347.3,
+      "sat_fat_total": 21.9
+     },
+     "edible_grams": 828.1,
+     "per100g": {
+      "kcal_total": 109.7,
+      "protein_total": 10.8,
+      "fat_total": 6.6,
+      "carb_total": 1.8,
+      "fiber_total": 0.7,
+      "sodium_total": 41.9,
+      "sat_fat_total": 2.6
+     },
+     "nutrition_known": true,
+     "steps": [
+      "用柠檬汁给羊排调味，两面撒盐和胡椒。",
+      "将大蒜抹遍羊排，撒上迷迭香。",
+      "将羊排脂肪面朝上放在铺了锡纸（如需要）的大号带边烤盘上，静置 1 小时。",
+      "预热烤箱至 450°F（约 230°C）。",
+      "将羊排放在烤箱上三分之一处烤约 25 分钟，至三分熟，或至温度计达到 130°F（约 54°C）（如喜欢五分熟或七分熟可延长）。将温度计尖端从排骨侧面插入肉最厚处，注意不要碰到骨头（骨头比周围肉更热）。",
+      "当该处达到 130°F（约 54°C）即完成。羊排静置时温度还会继续上升约 5 度。",
+      "将羊排移至切肉板，覆锡纸静置 10 分钟。",
+      "在肋骨之间切肉（熟肉分切），移至盘中。",
+      "立即上桌。食用前修去脂肪*。",
+      "另起锅加少量油，放入芦笋 417.4g 炒至断生，拌入主料。"
+     ],
+     "serving_g": 834.8,
+     "recipe_id": "R415",
+     "portion_multiplier": 1.6696,
+     "peri": "练后蛋白 · 90g"
     }
    ],
    "prep": {
@@ -2550,32 +2540,8 @@
       "zone": "冷冻",
       "items": [
        {
-        "name": "鸡腿肉",
-        "qty": 108.0,
-        "unit": "g",
-        "hint": "拆半份分装冷冻，吃前一夜冷藏解冻"
-       },
-       {
-        "name": "白芸豆",
-        "qty": 216.2,
-        "unit": "g",
-        "hint": ""
-       },
-       {
-        "name": "大虾",
-        "qty": 218.0,
-        "unit": "g",
-        "hint": "拆半份分装冷冻，吃前一夜冷藏解冻"
-       },
-       {
-        "name": "洋葱",
-        "qty": 53.0,
-        "unit": "g",
-        "hint": ""
-       },
-       {
-        "name": "蒜",
-        "qty": 5.8,
+        "name": "芦笋",
+        "qty": 417.4,
         "unit": "g",
         "hint": ""
        }
@@ -2585,8 +2551,8 @@
       "zone": "冷藏",
       "items": [
        {
-        "name": "半脱脂奶",
-        "qty": 180.0,
+        "name": "希腊酸奶",
+        "qty": 290.0,
         "unit": "g",
         "hint": ""
        }
@@ -2596,32 +2562,32 @@
       "zone": "室温",
       "items": [
        {
+        "name": "火龙果",
+        "qty": 145.0,
+        "unit": "g",
+        "hint": ""
+       },
+       {
         "name": "燕麦",
-        "qty": 42.0,
+        "qty": 58.0,
         "unit": "g",
         "hint": ""
        },
        {
-        "name": "橄榄油",
-        "qty": 4.2,
+        "name": "肉桂粉",
+        "qty": 11.6,
         "unit": "g",
         "hint": ""
        },
        {
-        "name": "黑醋",
-        "qty": 13.9,
+        "name": "腰果",
+        "qty": 14.5,
         "unit": "g",
         "hint": ""
        },
        {
-        "name": "鹰嘴豆罐头",
-        "qty": 204.6,
-        "unit": "g",
-        "hint": ""
-       },
-       {
-        "name": "菲达奶酪",
-        "qty": 20.2,
+        "name": "羊排",
+        "qty": 410.7,
         "unit": "g",
         "hint": ""
        }
@@ -2629,6 +2595,8 @@
      }
     ],
     "pantry": [
+     "大蒜",
+     "迷迭香",
      "盐"
     ],
     "missing_pantry": []
@@ -2641,33 +2609,33 @@
        "zone": "室温",
        "items": [
         {
+         "name": "火龙果",
+         "hint": "",
+         "qty": 145.0,
+         "unit": "g"
+        },
+        {
          "name": "燕麦",
          "hint": "",
-         "qty": 42.0,
+         "qty": 58.0,
          "unit": "g"
         },
         {
-         "name": "橄榄油",
+         "name": "肉桂粉",
          "hint": "",
-         "qty": 4.2,
+         "qty": 11.6,
          "unit": "g"
         },
         {
-         "name": "黑醋",
+         "name": "腰果",
          "hint": "",
-         "qty": 13.9,
+         "qty": 14.5,
          "unit": "g"
         },
         {
-         "name": "鹰嘴豆罐头",
+         "name": "羊排",
          "hint": "",
-         "qty": 204.6,
-         "unit": "g"
-        },
-        {
-         "name": "菲达奶酪",
-         "hint": "",
-         "qty": 20.2,
+         "qty": 410.7,
          "unit": "g"
         }
        ]
@@ -2676,9 +2644,9 @@
        "zone": "冷藏",
        "items": [
         {
-         "name": "半脱脂奶",
+         "name": "希腊酸奶",
          "hint": "",
-         "qty": 180.0,
+         "qty": 290.0,
          "unit": "g"
         }
        ]
@@ -2687,33 +2655,9 @@
        "zone": "冷冻",
        "items": [
         {
-         "name": "鸡腿肉",
-         "hint": "拆半份分装冷冻，吃前一夜冷藏解冻",
-         "qty": 108.0,
-         "unit": "g"
-        },
-        {
-         "name": "白芸豆",
+         "name": "芦笋",
          "hint": "",
-         "qty": 216.2,
-         "unit": "g"
-        },
-        {
-         "name": "大虾",
-         "hint": "拆半份分装冷冻，吃前一夜冷藏解冻",
-         "qty": 218.0,
-         "unit": "g"
-        },
-        {
-         "name": "洋葱",
-         "hint": "",
-         "qty": 53.0,
-         "unit": "g"
-        },
-        {
-         "name": "蒜",
-         "hint": "",
-         "qty": 5.8,
+         "qty": 417.4,
          "unit": "g"
         }
        ]
